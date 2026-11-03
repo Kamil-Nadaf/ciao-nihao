@@ -310,7 +310,7 @@ textarea{width:100%;min-height:70px;font-size:12px}
 /* tabs */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);
   padding:6px max(10px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-right,0px))}
-.tabs .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.tabs .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .tab{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0;border-radius:10px;color:var(--muted);min-height:52px}
 .tab .g{font-family:var(--hz);font-size:24px;line-height:1.1;font-weight:700}
 .tab .n{font-size:11px;font-weight:600}
@@ -501,16 +501,16 @@ function accuracy(){let ok=0,bad=0;Object.values(S.cards).forEach(c=>{ok+=c.ok;b
 /* ---------- router ---------- */
 let view='home',vp={};
 let prevView0=0;
-const TABS=[['home','Today','今'],['cards','Cards','卡'],['quiz','Quiz','测'],['write','Write','写'],['exam','Exam','考'],['dict','Dict','典']];
+const TABS=[['home','Today','今'],['cards','Cards','卡'],['lecs','Lecture','课'],['quiz','Quiz','测'],['write','Write','写'],['exam','Exam','考'],['dict','Dict','典']];
 let prevView='home',prevVp={};
 function go(v,p){view=v;vp=p||{};stopTimers();render();window.scrollTo(0,0)}
 function stopTimers(){clearTimeout(autoT);stopAudio()}
 function mount(html){$('#view').innerHTML=html}
-function renderTabs(){const main=['home','cards','quiz','write','exam'];const cur=({learn:'cards',sec:'cards',lsec:'cards',study:'cards',type:'quiz',build:'quiz',qz:'quiz',qres:'quiz',wsess:'write',ex:'exam',exres:'exam'})[view]||view;
+function renderTabs(){const main=['home','cards','quiz','write','exam'];const cur=({learn:'cards',sec:'cards',lsec:'lecs',study:'cards',type:'quiz',build:'quiz',qz:'quiz',qres:'quiz',wsess:'write',ex:'exam',exres:'exam'})[view]||view;
   $('#tabs').innerHTML=`<button class="sbrand" data-act="settings" aria-label="Profile and settings"><b>汉语</b><span>HSK Practice Sheet</span></button>`+TABS.map(t=>`<button class="tab" data-act="tab" data-v="${t[0]}" ${t[0]===cur?'aria-current="page"':''}><span class="g">${t[2]}</span><span class="n">${t[1]==='Dict'?'Dict<span class="dx">ionary</span>':t[1]}</span></button>`).join('')}
-function updateMe(){const b=$('#me'),show=['home','cards','quiz','write','exam','dict','learn','sec','lsec'].includes(view);if(!b)return;b.hidden=!show;document.body.classList.toggle('hasme',show);
+function updateMe(){const b=$('#me'),show=['home','cards','quiz','write','exam','dict','learn','sec','lsec','lecs'].includes(view);if(!b)return;b.hidden=!show;document.body.classList.toggle('hasme',show);
   b.textContent=((S.profile&&S.profile.name||'').trim().charAt(0).toUpperCase())||'学'}
-function render(){renderTabs();updateMe();document.body.classList.toggle('w',view==='home');({learn:vLearn,sec:vSec,lsec:vLec,me:vMe,dict:vDict,home:vHome,cards:vCards,quiz:vQuiz,write:vWrite,exam:vExam,study:vStudy,qz:vQz,qres:vQres,type:vType,build:vBuild,wsess:vWsess,ex:vEx,exres:vExres})[view]()}
+function render(){renderTabs();updateMe();document.body.classList.toggle('w',view==='home');({lecs:vLecs,learn:vLearn,sec:vSec,lsec:vLec,me:vMe,dict:vDict,home:vHome,cards:vCards,quiz:vQuiz,write:vWrite,exam:vExam,study:vStudy,qz:vQz,qres:vQres,type:vType,build:vBuild,wsess:vWsess,ex:vEx,exres:vExres})[view]()}
 
 /* ---------- shared UI bits ---------- */
 function scopeChips(){const sc=S.set.scope;
@@ -582,7 +582,8 @@ function vCards(){
   mount(`
   <div class="top"><h1>Flash cards</h1></div>
   <section class="sec"><h2>Step 1: read the words</h2>
-    <button class="btn block" data-act="tab" data-v="learn">Learn words by topic (pinyin and meaning)</button>
+    <button class="btn block" data-act="tab" data-v="lecs">Learn words by lecture</button>
+    <button class="btn block" data-act="tab" data-v="learn">Learn words by topic</button>
     <p class="small muted">${SECS.length} topics from your word sheet. Read and say them aloud first, then practise them as flash cards.</p></section>
   <section class="sec"><h2>Step 2: flash cards</h2><p class="small muted">Choose which lessons to practise.</p>${scopeChips()}${scopeNote()}</section>
   <section class="sec"><h2>Card style</h2>
@@ -600,15 +601,17 @@ function vCards(){
 /* ---------- LEARN WORDS BY TOPIC ---------- */
 const secDone=()=>S.secDone||(S.secDone={});
 const lecWords=k=>pool([k],{all:true});
-function vLearn(){const sd=secDone(),by=S.learnBy==='lec'?'lec':'topic';
-  const nt=SECS.filter((x,i)=>sd[i]).length,nl=LESSONS.filter(l=>sd['L'+l.k]).length;
+function vLearn(){const sd=secDone(),nt=SECS.filter((x,i)=>sd[i]).length;
   mount(`<div class="top"><div class="brand"><b>读</b><span>Learn words first</span></div></div>
-  <section class="card"><b>How it works</b><p class="small muted" style="margin-top:6px">1. Open a list and read each word: 汉字, pinyin, meaning. Tap a word to hear it and say it aloud.<br>2. Then tap <b>Practise as flash cards</b> to fix the words in memory.</p>
-  <div class="seg" role="group" aria-label="Group words by" style="margin-top:10px"><button aria-pressed="${by==='topic'}" data-act="learnby" data-b="topic">By topic</button><button aria-pressed="${by==='lec'}" data-act="learnby" data-b="lec">By lecture</button></div>
-  <p class="small" style="margin-top:8px">${by==='topic'?`${nt} of ${SECS.length} topics read`:`${nl} of ${LESSONS.length} lectures read`}</p></section>
-  <div class="tgrid">${by==='topic'?SECS.map((s,i)=>`<button class="lesson" data-act="sec" data-i="${i}"><div class="lt"><span class="ln">${i+1}</span><span class="nm">${esc(s[0])}</span><span class="ct num">${sd[i]?'✓ ':''}${s[1].length}</span></div>
-    <div class="small muted hz" style="margin-top:6px;text-align:left">${esc(s[1].slice(0,5).map(w=>w[0]).join('  '))}</div></button>`).join(''):
-    LESSONS.map(l=>{const it=lecWords(l.k);return `<button class="lesson" data-act="lsec" data-k="${l.k}"><div class="lt"><span class="ln">${lshort(l.k)}</span><span class="nm">${esc(l.t)}</span><span class="ct num">${sd['L'+l.k]?'✓ ':''}${it.length}</span></div>
+  <section class="card"><b>How it works</b><p class="small muted" style="margin-top:6px">1. Open a topic and read each word: 汉字, pinyin, meaning. Tap a word to hear it and say it aloud.<br>2. Then tap <b>Practise as flash cards</b> to fix the words in memory.</p>
+  <p class="small" style="margin-top:8px">${nt} of ${SECS.length} topics read. <button class="chip" data-act="tab" data-v="lecs">Words by lecture</button></p></section>
+  <div class="tgrid">${SECS.map((s,i)=>`<button class="lesson" data-act="sec" data-i="${i}"><div class="lt"><span class="ln">${i+1}</span><span class="nm">${esc(s[0])}</span><span class="ct num">${sd[i]?'✓ ':''}${s[1].length}</span></div>
+    <div class="small muted hz" style="margin-top:6px;text-align:left">${esc(s[1].slice(0,5).map(w=>w[0]).join('  '))}</div></button>`).join('')}</div>`)}
+function vLecs(){const sd=secDone(),nl=LESSONS.filter(l=>sd['L'+l.k]).length;
+  mount(`<div class="top"><div class="brand"><b>课</b><span>Words by lecture</span></div></div>
+  <section class="card"><b>Practise one lecture at a time</b><p class="small muted" style="margin-top:6px">Open a lecture to read its words with pinyin and meaning, then practise just those words as flash cards.</p>
+  <p class="small" style="margin-top:8px">${nl} of ${LESSONS.length} read. <button class="chip" data-act="tab" data-v="learn">Words by topic</button></p></section>
+  <div class="tgrid">${LESSONS.map(l=>{const it=lecWords(l.k);return `<button class="lesson" data-act="lsec" data-k="${l.k}"><div class="lt"><span class="ln">${lshort(l.k)}</span><span class="nm">${esc(l.t)}</span><span class="ct num">${sd['L'+l.k]?'✓ ':''}${it.length}</span></div>
     <div class="small muted hz" style="margin-top:6px;text-align:left">${esc(it.slice(0,5).map(v=>v.h).join('  '))}</div></button>`}).join('')}</div>`)}
 function vLec(){const k=vp.k,ls=LESSONS.find(l=>l.k===k);if(!ls)return go('learn');const it=lecWords(k),sd=secDone(),ix=LESSONS.findIndex(l=>l.k===k);
   const wc=v=>`<button class="wc" data-act="say" data-t="${esc(v.h)}" aria-label="Play ${esc(v.h)}"><span class="hz wh">${esc(v.h)}</span><span class="py wp">${esc(v.p)}</span><span class="we">${esc(v.e)}</span></button>`;
@@ -1270,9 +1273,8 @@ const A={
     AWP=null;if(n){S.lec=L_;saveNow()}openAdd(`${n} words added`+(n?` (lecture ${L_}${useH?' or the heading in the file':''})`:''),L_);if(n)render()},
   'aw-del'(d){const c=S.custom||[],w=c[+d.i];if(!w)return;c.splice(+d.i,1);delete S.cards[w.h+'|'+w.p];saveNow();location.reload()},
   profile(){openSettings()},
-  learnby(d){S.learnBy=d.b;save();vLearn()},
-  'back-topics'(){S.learnBy='topic';save();go('learn')},
-  'back-learn'(){S.learnBy='lec';save();go('learn')},
+  'back-topics'(){go('learn')},
+  'back-learn'(){go('lecs')},
   lsec(d){go('lsec',{k:d.k})},
   'lsec-read'(d){const sd=secDone();sd['L'+d.k]=!sd['L'+d.k];saveNow();vLec();window.scrollTo(0,document.body.scrollHeight)},
   'lsec-cards'(d){const items=lecWords(d.k);if(!items.length){toast('No words in this lecture yet');return}
