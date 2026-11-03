@@ -12,11 +12,11 @@ for line in open(f'{H}/vocab.txt', encoding='utf8'):
     if not line.strip():
         continue
     if line.startswith('#'):
-        k, t = line[1:].strip().split('|')
-        k = k.strip()
+        parts = line[1:].strip().split('|')
+        k, t = parts[0].strip(), parts[1]
         k = k[1:] if k.startswith('L') else k
         cur = k
-        lessons.append({'k': k, 't': t})
+        lessons.append({'k': k, 't': t, **({'also': parts[2].split(',')} if len(parts) > 2 and parts[2] else {})})
         continue
     f = line.split('|')
     h, p, e = f[0], f[1], f[2]
@@ -107,6 +107,15 @@ grammar = [
   'e': [['这个杯子多少钱？', 'Zhège bēizi duōshao qián?', 'How much is this cup?'], ['五块二毛', 'wǔ kuài èr máo', '5.2 yuan'], ['一百块零五毛', 'yìbǎi kuài líng wǔ máo', '100.5 yuan']], 'n': '2 yuan is 两块. A gap inside a number is read 零.'},
  {'t': 'Phone calls: 喂, 给, 吧', 'p': '喂？ | 给 + person + 打电话 | suggestion + 吧',
   'e': [['我现在给她打电话。', 'Wǒ xiànzài gěi tā dǎ diànhuà.', 'I will call her now.'], ['你下午打吧。', 'Nǐ xiàwǔ dǎ ba.', 'Call this afternoon.']], 'n': 'Phone numbers are read digit by digit, with 1 as yāo.'},
+ {'t': 'HSK 2: guessing with 吧', 'p': '… 吧？  (you are guessing, "…, right?")',
+  'e': [['你们就是她的学生吧？', 'Nǐmen jiù shì tā de xuésheng ba?', 'You must be her students, right?'], ['她唱歌很好听吧？', 'Tā chàng gē hěn hǎotīng ba?', 'She sings very well, right?']],
+  'n': 'Put 吧 at the end of a question when you are guessing but not 100% sure.'},
+ {'t': 'HSK 2: 是……的 (stress time, place, manner, purpose)', 'p': 'S + 是 + time / place / manner / purpose + verb + 的',
+  'e': [['我们是来旅游的。', 'Wǒmen shì lái lǚyóu de.', 'We came here to travel. (purpose)'], ['苹果在哪儿买的？', 'Píngguǒ zài nǎr mǎi de?', 'Where did you buy the apples? (place)'], ['我们不是坐出租车去的。', 'Wǒmen bú shì zuò chūzūchē qù de.', 'We did not go by taxi. (negative)']],
+  'n': 'For a finished action. 是 can be left out in statements and questions, but not in the negative: 不是……的.'},
+ {'t': 'HSK 2: asking someone to do something: 请 / 让 / 叫', 'p': 'S + 请 / 让 / 叫 + somebody + verb',
+  'e': [['我想请你帮个忙。', 'Wǒ xiǎng qǐng nǐ bāng gè máng.', 'I want to ask you for a favour.'], ['王老师让我们说中文。', 'Wáng lǎoshī ràng wǒmen shuō Zhōngwén.', 'Teacher Wang asks us to speak Chinese.'], ['妈妈叫孩子们回家。', 'Māma jiào háizimen huí jiā.', 'Mum tells the children to go home.']],
+  'n': '请 = invite or ask politely, 让 = ask or let someone do it, 叫 = tell or call someone to do it. The person is both the object of the first verb and the doer of the second.'}
 ]
 
 # ---------- strokes ----------

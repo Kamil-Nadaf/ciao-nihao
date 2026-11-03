@@ -202,7 +202,7 @@
 杯|bēi|cup (measure word for drinks)
 杯子|bēizi|cup; glass|🥛
 这|zhè|this
-那|nà|that
+那|nà|that; then (conj.)
 钱|qián|money|💰
 块|kuài|yuan (¥1)
 毛|máo|jiao (¥0.1)
@@ -360,3 +360,16 @@
 都|dōu|all; both
 看见|kànjiàn|to see; to catch sight of
 回来|huílai|to come back
+# B1|She treated us to Peking Duck|给,不好意思,那
+就|jiù|exactly; precisely
+让|ràng|to let; to ask sb. to do sth.
+接|jiē|to pick up; to meet
+次|cì|time (measure word for occurrences)
+旅游|lǚyóu|to travel; to go sightseeing
+帮忙|bāngmáng|to help; to give a hand
+已经|yǐjīng|already
+介绍|jièshào|to introduce
+有时|yǒushí|sometimes
+懂|dǒng|to understand
+意思|yìsi|meaning; idea
+北京烤鸭|Běijīng kǎoyā|Peking duck|🦆
