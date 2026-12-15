@@ -22,6 +22,135 @@
   "la",
   "l'"
  ],
- "credit": "Dictionary: Wiktionary via kaikki.org (CC BY-SA 4.0). Word frequency: hermitdave/FrequencyWords (CC BY-SA 4.0).",
- "test": "Ciao! Benvenuto, cominciamo a studiare."
+ "credit": "Dictionary and verb tables: Wiktionary via kaikki.org (CC BY-SA 4.0). Word frequency: hermitdave/FrequencyWords (CC BY-SA 4.0).",
+ "test": "Ciao! Benvenuto, cominciamo a studiare.",
+ "verbInfo": {
+  "persons": [
+   [
+    "io",
+    "I"
+   ],
+   [
+    "tu",
+    "you"
+   ],
+   [
+    "lui, lei",
+    "he, she"
+   ],
+   [
+    "noi",
+    "we"
+   ],
+   [
+    "voi",
+    "you (several)"
+   ],
+   [
+    "loro",
+    "they"
+   ]
+  ],
+  "impPersons": [
+   [
+    "tu",
+    "to a friend"
+   ],
+   [
+    "Lei",
+    "formal"
+   ],
+   [
+    "noi",
+    "let's"
+   ],
+   [
+    "voi",
+    "to several"
+   ]
+  ],
+  "groups": {
+   "irr": "Irregular",
+   "are": "Regular -are",
+   "ere": "Regular -ere",
+   "ire": "Regular -ire",
+   "isc": "-ire with -isc-",
+   "refl": "Reflexive"
+  },
+  "aux": {
+   "a": "avere",
+   "e": "essere"
+  },
+  "progressive": "stare",
+  "reflexive": [
+   "mi",
+   "ti",
+   "si",
+   "ci",
+   "vi",
+   "si"
+  ],
+  "tenses": [
+   {
+    "k": "pres",
+    "n": "Presente",
+    "en": "I speak, I am speaking",
+    "u": "Now, usually, or soon"
+   },
+   {
+    "k": "prog",
+    "n": "Stare + gerundio",
+    "en": "I am speaking",
+    "u": "Right now, at this moment"
+   },
+   {
+    "k": "perf",
+    "n": "Passato prossimo",
+    "en": "I spoke, I have spoken",
+    "u": "A finished action"
+   },
+   {
+    "k": "impf",
+    "n": "Imperfetto",
+    "en": "I used to speak, I was speaking",
+    "u": "Habits and background in the past"
+   },
+   {
+    "k": "fut",
+    "n": "Futuro",
+    "en": "I will speak",
+    "u": "The future, or a guess"
+   },
+   {
+    "k": "cond",
+    "n": "Condizionale",
+    "en": "I would speak",
+    "u": "Polite requests and wishes"
+   },
+   {
+    "k": "imp",
+    "n": "Imperativo",
+    "en": "Speak!",
+    "u": "Orders and requests"
+   },
+   {
+    "k": "subj",
+    "n": "Congiuntivo",
+    "en": "that I speak",
+    "u": "After \"I think that\", \"I want that\""
+   },
+   {
+    "k": "plup",
+    "n": "Trapassato prossimo",
+    "en": "I had spoken",
+    "u": "Something that happened even earlier"
+   },
+   {
+    "k": "past",
+    "n": "Passato remoto",
+    "en": "I spoke",
+    "u": "Stories and history books"
+   }
+  ]
+ }
 }

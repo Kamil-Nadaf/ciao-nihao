@@ -1,6 +1,6 @@
 # Language Practice Sheet
 
-The HSK Practice Sheet idea for other languages. Italian is built in: 444 basic words in 20 topics, 94 sentences, recorded audio for all of them, grammar basics and an offline dictionary of about 22,700 entries. You can add your own words to it, or start any other language from an empty list.
+The HSK Practice Sheet idea for other languages. Italian is built in: 444 basic words in 20 topics, 94 sentences, recorded audio for all of them, 42 grammar lessons with exercises, 54 key verbs in 10 tenses, and an offline dictionary of about 22,700 entries. You can add your own words to it, or start any other language from an empty list.
 
 Developed by Kamil Nadaf. MIT licence (see the repo `LICENSE`).
 
@@ -36,7 +36,11 @@ A heading starts a new list. A line with no meaning is filled in from the dictio
 
 Built-in words and sentences have recorded audio. Words you add use the device's own voice.
 
-## Change the built-in words (in the code)
+## Grammar
+
+The **Grammar** tab has the lessons, verb tables and verb drills. Tables exist for the 54 key verbs and about 3,400 others; search by infinitive, by any form (capiscono) or in English. Drills let you pick the tenses and verb groups, then choose the form, type it or name the tense. Forms you get wrong come back more often.
+
+## Change the built-in words and grammar (in the code)
 
 Edit the files in `src/packs/it/`, then:
 
@@ -49,17 +53,21 @@ python3 build.py            # writes ../site
 
 - `vocab.txt`: `# Topic`, then `word|plural|meaning|emoji`. Give nouns their article. Add `(m)` or `(f)` after a noun with l'.
 - `sentences.txt`: `topic number|sentence with *words to blank*|English`
-- `grammar.json`, `pack.json`: grammar notes, language name, voice and articles
+- `grammar.txt`: the lessons and their exercises. The marks are explained at the top of the file.
+- `verbs_core.txt`: the verbs to learn and drill. `verbs.txt` and `verbs_all.txt` are made from it by `build_verbs_it.py`.
+- `pack.json`: language name, voice, articles, and the tenses with their descriptions
 - `dict.txt`: made by `build_dict_it.py`
 
-`build.py` stops and names the line if a word is there twice, two words share a meaning, or a sentence marks a word that is not in the list.
+Recorded audio covers words, sentences, lessons, and four tenses (presente, passato prossimo, imperfetto, futuro). The other tenses use the device's own voice; change `AUDIO_TENSES` in `build.py` to record more.
+
+`build.py` stops and names the line if a word is there twice, two words share a meaning, a sentence marks a word that is not in the list, or an exercise does not have three different wrong answers.
 
 ## Add another built-in language
 
-Copy `src/packs/it` to, say, `src/packs/es`, replace the contents, delete `dict.txt` if you have no dictionary for it, then run the two commands above with `es`. The app lists every folder it finds.
+Copy `src/packs/it` to, say, `src/packs/es`, replace the contents, delete `dict.txt` if you have no dictionary for it and the `verbInfo` part of `pack.json` if you have no verb tables, then run the two commands above with `es`. The app lists every folder it finds.
 
 ## Credits
 
-- Dictionary: Wiktionary through [kaikki.org](https://kaikki.org/dictionary/Italian/), CC BY-SA 4.0. Word frequency: [hermitdave/FrequencyWords](https://github.com/hermitdave/FrequencyWords), CC BY-SA 4.0. `src/packs/it/dict.txt` and `site/packs/it-dict.js` stay under CC BY-SA 4.0.
+- Dictionary and verb tables: Wiktionary through [kaikki.org](https://kaikki.org/dictionary/Italian/), CC BY-SA 4.0. Word frequency: [hermitdave/FrequencyWords](https://github.com/hermitdave/FrequencyWords), CC BY-SA 4.0. The dictionary and verb files in `src/packs/it/` and `site/packs/` stay under CC BY-SA 4.0.
 - Fonts: IBM Plex Sans and IBM Plex Serif (SIL Open Font License 1.1)
 - Audio: gTTS

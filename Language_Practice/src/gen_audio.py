@@ -5,12 +5,12 @@
 import os, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from gtts import gTTS
-from build import SITE, clips, fnv, load_pack
+from build import SITE, clips, fnv, load_pack, verb_clips
 pk = load_pack(sys.argv[1])
 OUT = os.path.join(SITE, 'audio', pk['code'])
 os.makedirs(OUT, exist_ok=True)
 names = {}
-for t in clips(pk):
+for t in clips(pk) + verb_clips(pk):
     assert fnv(t) not in names, t
     names[fnv(t)] = t
 

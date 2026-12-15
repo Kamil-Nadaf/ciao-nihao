@@ -1,0 +1,663 @@
+// == section   |   # lesson title   |   s: one-line summary   |   p: pattern   |   t: table row, first row is the head
+// e: Italian = English   |   n: note   |   v: tense to drill, optional verb group   |   q: sentence with *answer* / wrong, wrong = English
+
+== Nouns and articles
+# Masculine and feminine nouns
+s: Every noun is masculine or feminine. The ending usually tells you which.
+t: Ending | Usually | Examples
+t: -o | masculine | il libro, il gatto
+t: -a | feminine | la casa, la mela
+t: -e | either one | il pane (m), la notte (f)
+t: -ione | feminine | la stazione, la lezione
+t: a consonant | masculine | il bar, il computer
+n: Common exceptions: la mano (f), il problema (m), il cinema (m), la foto (f), la radio (f).
+q: *il* libro / la, lo, le = the book
+q: *la* mano / il, lo, i = the hand
+q: *il* problema / la, lo, le = the problem
+q: *la* stazione / il, lo, i = the station
+q: *la* notte / il, lo, gli = the night
+# The: il, lo, la, l'
+s: The article depends on the gender and on the first letters of the next word.
+t: Article | Used with | Example
+t: il | most masculine nouns | il treno
+t: lo | masculine with s + consonant, z, gn, ps, y | lo zaino, lo studente
+t: la | feminine nouns | la porta
+t: l' | any noun starting with a vowel | l'amico, l'acqua
+e: Il treno è in ritardo. = The train is late.
+e: Lo studente legge. = The student is reading.
+n: Italian uses the article more than English does: Mi piace il caffè (I like coffee), L'Italia è bella (Italy is beautiful).
+q: *lo* zaino / il, la, l' = the backpack
+q: *l'*acqua / la , lo , il  = the water
+q: *lo* specchio / il, la, l' = the mirror
+q: *il* sole / lo, la, l' = the sun
+q: *la* spiaggia / lo, il, l' = the beach
+# Plurals: i, gli, le
+s: Both the article and the ending change.
+t: One | Several | Rule
+t: il gatto | i gatti | il → i, -o → -i
+t: lo zio | gli zii | lo → gli
+t: l'amico | gli amici | l' (m) → gli
+t: la casa | le case | la → le, -a → -e
+t: l'amica | le amiche | l' (f) → le
+t: il cane, la notte | i cani, le notti | -e → -i
+n: Words ending in an accented vowel or a consonant stay the same: il caffè, i caffè; la città, le città; il bar, i bar.
+n: -co, -go, -ca and -ga often add an h to keep the hard sound: il fungo, i funghi; la banca, le banche. But l'amico, gli amici.
+n: A few are irregular: l'uomo, gli uomini; l'uovo, le uova; il braccio, le braccia; la mano, le mani.
+q: *gli* amici / i, le, lo = the friends
+q: *i* libri / gli, le, il = the books
+q: le *case* / casi, casa, caso = the houses
+q: due *caffè* / caffi, caffe, caffo = two coffees
+q: le *uova* / uovi, uove, uovo = the eggs
+q: le *banche* / bance, banca, banchi = the banks
+# A and an: un, uno, una, un'
+s: The same sound rules as "the".
+t: Article | Used with | Example
+t: un | most masculine nouns, and masculine with a vowel | un libro, un amico
+t: uno | masculine with s + consonant, z, gn, ps | uno zaino
+t: una | feminine nouns | una mela
+t: un' | feminine with a vowel | un'arancia
+q: *un* amico / un', uno, una = a friend (male)
+q: *un'*amica / un , uno , una  = a friend (female)
+q: *uno* studente / un, una, un' = a student
+q: *una* birra / un, uno, un' = a beer
+# Prepositions that join with "the"
+s: a, da, di, in and su melt into the article.
+t:  | il | lo | la | l' | i | gli | le
+t: a (to, at) | al | allo | alla | all' | ai | agli | alle
+t: da (from) | dal | dallo | dalla | dall' | dai | dagli | dalle
+t: di (of) | del | dello | della | dell' | dei | degli | delle
+t: in (in) | nel | nello | nella | nell' | nei | negli | nelle
+t: su (on) | sul | sullo | sulla | sull' | sui | sugli | sulle
+e: Vado al mercato. = I am going to the market.
+e: Il libro è sul tavolo. = The book is on the table.
+e: la porta della cucina = the kitchen door
+n: con and per normally stay separate: con il cane, per la festa.
+q: Vado *al* mare. / a il, alla, nel = I am going to the seaside.
+q: Il gatto è *sulla* sedia. / sul, su la, nella = The cat is on the chair.
+q: la chiave *della* macchina / del, di la, dalla = the car key
+q: Il latte è *nel* frigorifero. / in il, nella, sul = The milk is in the fridge.
+q: Il treno arriva *alle* otto. / alla, ai, nelle = The train arrives at eight.
+# Which preposition: a, in, da, di, per, con
+s: Place words follow set patterns, so learn them as chunks.
+t: Preposition | Use | Example
+t: a | cities, and time | a Roma, alle tre
+t: in | countries, regions, most transport | in Italia, in treno
+t: da | from, at someone's place, since | da Milano, dal medico, da due anni
+t: di | of, possession, material | il libro di Marco
+t: per | for, in order to | per te, per studiare
+t: con | with | con un amico
+n: Also: a casa (at home), a scuola (at school), in ufficio (at the office), a piedi (on foot).
+q: Abito *a* Roma. / in, di, da = I live in Rome.
+q: Abito *in* Italia. / a, di, da = I live in Italy.
+q: Studio italiano *da* un anno. / fra, di, con = I have been studying Italian for a year.
+q: la macchina *di* Anna / da, a, in = Anna's car
+q: Vado a Milano *in* treno. / a, di, da = I am going to Milan by train.
+# Some: del, dello, della, dei, degli, delle
+s: di + article also means "some".
+p: del pane · dello zucchero · della pasta · dell'acqua
+p: dei libri · degli amici · delle mele
+e: Vorrei del pane. = I would like some bread.
+e: Ho comprato delle mele. = I bought some apples.
+n: In negative sentences it is usually dropped: Non ho amici qui (I have no friends here).
+q: Vorrei *del* vino. / della, dei, dello = I would like some wine.
+q: Compro *delle* mele. / dei, della, degli = I am buying some apples.
+q: Ho *degli* amici a Roma. / dei, delle, del = I have some friends in Rome.
+q: Vuoi *dell'*acqua? / della , del , dello  = Do you want some water?
+
+== Describing and pointing
+# Adjectives agree with the noun
+s: An adjective copies the gender and number of its noun.
+t:  | One | Several
+t: masculine | rosso | rossi
+t: feminine | rossa | rosse
+t: -e adjectives, both | verde | verdi
+e: il vino rosso, i vini rossi = the red wine, the red wines
+e: la casa rossa, le case rosse = the red house, the red houses
+e: una ragazza felice, due ragazze felici = one happy girl, two happy girls
+n: Most adjectives come after the noun. A few short ones often come before it: un bel film, una grande città, un buon caffè.
+n: blu, rosa and viola never change.
+q: La casa è *piccola*. / piccolo, piccole, piccoli = The house is small.
+q: Le scarpe sono *nuove*. / nuovi, nuova, nuovo = The shoes are new.
+q: I ragazzi sono *felici*. / felice, felicie, felica = The boys are happy.
+q: due macchine *verdi* / verde, verda, verdo = two green cars
+q: una camicia *blu* / bla, blua, blue = a blue shirt
+# My, your, his, her
+s: Possessives agree with the thing owned, not with the owner, and usually take "the".
+t:  | il (m) | la (f) | i (m pl.) | le (f pl.)
+t: my | mio | mia | miei | mie
+t: your (one friend) | tuo | tua | tuoi | tue
+t: his, her, your (formal) | suo | sua | suoi | sue
+t: our | nostro | nostra | nostri | nostre
+t: your (several) | vostro | vostra | vostri | vostre
+t: their | loro | loro | loro | loro
+e: il mio libro, la mia casa = my book, my house
+e: Maria ama il suo cane. = Maria loves her dog.
+n: No article with one close family member: mio padre, tua sorella. The article comes back in the plural (i miei fratelli) and always with loro (il loro padre).
+q: *la mia* casa / il mio, mia, le mie = my house
+q: *mio* padre / il mio, mia, miei = my father
+q: *i miei* libri / miei, il mio, le mie = my books
+q: Marco cerca *la sua* macchina. / il suo, sua, le sue = Marco is looking for his car.
+q: *le tue* scarpe / i tuoi, la tua, tue = your shoes
+# This and that: questo, quello
+s: questo is near you, quello is further away.
+t:  | This, these | That, those
+t: masculine | questo, questi | quel, quello, quell', quei, quegli
+t: feminine | questa, queste | quella, quell', quelle
+e: Questo libro è mio. = This book is mine.
+e: Quel ragazzo è mio fratello. = That boy is my brother.
+n: Before a noun, quello follows "the": il → quel, lo → quello, l' → quell', i → quei, gli → quegli. Standing alone it is quello, quella, quelli, quelle.
+q: *Questa* pizza è buona. / Questo, Queste, Questi = This pizza is good.
+q: *Quel* libro è vecchio. / Quello, Quella, Quei = That book is old.
+q: *Queste* scarpe sono belle. / Questi, Questa, Questo = These shoes are beautiful.
+q: *Quegli* studenti sono italiani. / Quei, Quelli, Quelle = Those students are Italian.
+# More, less, the most
+s: più = more, meno = less. Add the article for "the most".
+p: più / meno + adjective + di + noun or name
+p: il / la più + adjective
+p: adjective without its ending + -issimo = very
+e: Roma è più grande di Pisa. = Rome is bigger than Pisa.
+e: È la più bella città d'Italia. = It is the most beautiful city in Italy.
+e: Questo gelato è buonissimo! = This ice cream is really good!
+n: Irregular: buono → migliore (better), cattivo → peggiore (worse). The adverbs are bene → meglio and male → peggio.
+n: Use che instead of di between two verbs, adjectives or things: Mi piace più leggere che scrivere.
+q: Marco è più alto *di* Luca. / che, da, a = Marco is taller than Luca.
+q: Questo vino è *migliore* di quello. / più bene, meglio, buonissimo = This wine is better than that one.
+q: Oggi sto *meglio*. / migliore, più buono, buono = Today I feel better.
+q: È *il più* veloce. / più, il molto, lo più = He is the fastest.
+q: La pizza è *buonissima*. / buonissimo, più buono, bene = The pizza is really good.
+
+== Verbs in the present
+# Who is doing it: subject pronouns
+s: The verb ending already tells you who, so the pronoun is usually left out.
+t: Pronoun | Meaning | parlare
+t: io | I | parlo
+t: tu | you (one friend) | parli
+t: lui, lei, Lei | he, she, you (formal) | parla
+t: noi | we | parliamo
+t: voi | you (several) | parlate
+t: loro | they | parlano
+e: Parlo italiano. = I speak Italian.
+e: Lui parla, io ascolto. = He talks, I listen.
+n: Use Lei with strangers, in shops and with teachers. It takes the same form as he and she: Come sta? Use tu with friends, family and people your age.
+v: pres are
+q: Signora, *parla* inglese? / parli, parlo, parlano = Madam, do you speak English?
+q: Marco e Anna *parlano* italiano. / parla, parliamo, parlate = Marco and Anna speak Italian.
+q: Ragazzi, *parlate* inglese? / parli, parla, parlano = Guys, do you speak English?
+# To be and to have: essere, avere
+s: The two most important verbs. They also build the past tenses.
+t:  | essere | avere
+t: io | sono | ho
+t: tu | sei | hai
+t: lui, lei | è | ha
+t: noi | siamo | abbiamo
+t: voi | siete | avete
+t: loro | sono | hanno
+e: Sono stanco. = I am tired.
+e: Ho venti anni. = I am twenty.
+n: Italian uses avere where English uses "to be": ho fame (I am hungry), ho sete (thirsty), ho freddo (cold), ho sonno (sleepy), ho paura (afraid), ho ragione (right).
+v: pres essere,avere
+q: Noi *siamo* studenti. / abbiamo, sono, siete = We are students.
+q: *Ho* fame. / Sono, Faccio, È = I am hungry.
+q: Quanti anni *hai*? / sei, ha, fai = How old are you?
+q: Loro *hanno* due figli. / sono, ha, avete = They have two children.
+q: Maria *è* felice. / ha, e, sei = Maria is happy.
+# There is, there are: c'è, ci sono
+s: c'è for one thing, ci sono for several.
+p: c'è + one thing
+p: ci sono + several things
+e: C'è un supermercato qui vicino? = Is there a supermarket near here?
+e: Ci sono due finestre. = There are two windows.
+e: Non c'è il latte. = There is no milk.
+n: Past: c'era, c'erano (there was, there were). Future: ci sarà, ci saranno.
+q: *C'è* un problema. / Ci sono, È, Ha = There is a problem.
+q: *Ci sono* molte persone. / C'è, Sono ci, Hanno = There are many people.
+q: Non *c'è* tempo. / ci sono, ha, sono = There is no time.
+# Regular verbs: -are, -ere, -ire
+s: Take off the ending and add these.
+t:  | parlare | vendere | dormire
+t: io | parlo | vendo | dormo
+t: tu | parli | vendi | dormi
+t: lui, lei | parla | vende | dorme
+t: noi | parliamo | vendiamo | dormiamo
+t: voi | parlate | vendete | dormite
+t: loro | parlano | vendono | dormono
+e: Lavoro in un ufficio. = I work in an office.
+e: Dormiamo otto ore. = We sleep eight hours.
+n: The present covers both "I work" and "I am working".
+n: Verbs in -care and -gare add an h before i: cerco, cerchi; pago, paghi. The stress of loro forms is early: pàrlano, not parlàno.
+v: pres are,ere,ire
+q: Noi *mangiamo* la pizza. / mangiano, mangiate, mangia = We are eating pizza.
+q: Tu *paghi* il conto? / pagi, paga, pago = Are you paying the bill?
+q: Loro *dormono* molto. / dormano, dorme, dormiamo = They sleep a lot.
+q: Lei *vende* la macchina. / venda, vendi, vendono = She is selling the car.
+# Verbs like capire: -isc-
+s: Many -ire verbs put -isc- in four of the six forms.
+t:  | capire | finire
+t: io | capisco | finisco
+t: tu | capisci | finisci
+t: lui, lei | capisce | finisce
+t: noi | capiamo | finiamo
+t: voi | capite | finite
+t: loro | capiscono | finiscono
+e: Non capisco. = I don't understand.
+e: Preferisco il tè. = I prefer tea.
+n: Others: preferire, pulire (to clean), spedire (to send), costruire (to build). The noi and voi forms have no -isc-.
+v: pres isc
+q: Io *preferisco* il caffè. / prefero, preferio, preferisce = I prefer coffee.
+q: Noi *capiamo* l'italiano. / capisciamo, capiscono, capite = We understand Italian.
+q: A che ora *finisci*? / fini, finisce, finiscei = What time do you finish?
+q: Loro non *capiscono*. / capono, capisce, capiano = They don't understand.
+# Irregular verbs you need every day
+s: These are very common, so learn them as whole words.
+t:  | andare | fare | stare | venire | uscire
+t: io | vado | faccio | sto | vengo | esco
+t: tu | vai | fai | stai | vieni | esci
+t: lui, lei | va | fa | sta | viene | esce
+t: noi | andiamo | facciamo | stiamo | veniamo | usciamo
+t: voi | andate | fate | state | venite | uscite
+t: loro | vanno | fanno | stanno | vengono | escono
+e: Vado a casa. = I am going home.
+e: Che cosa fai stasera? = What are you doing tonight?
+n: fare is used in many set phrases: fare colazione (to have breakfast), fare la spesa (to do the food shopping), fa caldo (it is hot).
+v: pres irr
+q: Dove *vai*? / andi, va, vado = Where are you going?
+q: Loro *fanno* colazione. / fano, facciono, fa = They are having breakfast.
+q: Io *esco* alle otto. / usco, uscio, esce = I go out at eight.
+q: Noi *veniamo* da Milano. / vengiamo, vengono, venite = We come from Milan.
+q: Oggi *fa* freddo. / ha, sta, va = It is cold today.
+# Can, want, must: potere, volere, dovere
+s: These three are followed directly by an infinitive.
+t:  | potere | volere | dovere
+t: io | posso | voglio | devo
+t: tu | puoi | vuoi | devi
+t: lui, lei | può | vuole | deve
+t: noi | possiamo | vogliamo | dobbiamo
+t: voi | potete | volete | dovete
+t: loro | possono | vogliono | devono
+e: Posso entrare? = May I come in?
+e: Devo studiare. = I have to study.
+e: Vuoi mangiare? = Do you want to eat?
+n: For a skill you have learned, use sapere, not potere: So nuotare (I can swim).
+v: pres potere,volere,dovere,sapere
+q: Noi *dobbiamo* partire. / doviamo, devono, dobbiano = We have to leave.
+q: Non *posso* venire. / può, potere, puoi = I can't come.
+q: *Sai* cucinare? / Conosci, Sei, Sappi = Do you know how to cook?
+q: Loro *vogliono* dormire. / volono, vuole, vogliamo = They want to sleep.
+# Reflexive verbs: mi chiamo, mi alzo
+s: The action comes back to the person, so a small pronoun goes before the verb.
+t:  | svegliarsi
+t: io | mi sveglio
+t: tu | ti svegli
+t: lui, lei | si sveglia
+t: noi | ci svegliamo
+t: voi | vi svegliate
+t: loro | si svegliano
+e: Mi chiamo Anna. = My name is Anna.
+e: Ci svegliamo alle sette. = We wake up at seven.
+n: Others: alzarsi (to get up), lavarsi (to wash), vestirsi (to get dressed), divertirsi (to have fun). After another verb the pronoun joins the infinitive: Devo alzarmi.
+v: pres refl
+q: Come *ti chiami*? / si chiami, ti chiama, chiami = What is your name?
+q: Marco *si sveglia* presto. / ti sveglia, sveglia, si svegli = Marco wakes up early.
+q: Noi *ci laviamo* le mani. / si laviamo, laviamo ci, vi laviamo = We wash our hands.
+q: Loro *si chiamano* Rossi. / li chiamano, si chiama, ci chiamano = Their name is Rossi.
+# Liking things: mi piace, mi piacciono
+s: The thing you like is the subject. "Mi piace" really means "it is pleasing to me".
+p: mi piace + one thing, or a verb
+p: mi piacciono + several things
+t: To me, you... | Pronoun
+t: to me | mi
+t: to you | ti
+t: to him | gli
+t: to her, to you (formal) | le
+t: to us | ci
+t: to you (several) | vi
+t: to them | gli
+e: Mi piace il gelato. = I like ice cream.
+e: Ti piacciono i gatti? = Do you like cats?
+e: A Marco piace cucinare. = Marco likes cooking.
+n: Past: Mi è piaciuto il film (I liked the film). Mi è piaciuta la pizza (I liked the pizza).
+q: Mi *piace* leggere. / piacciono, piaccio, piaci = I like reading.
+q: Mi *piacciono* i dolci. / piace, piaccio, piacete = I like desserts.
+q: *Ti* piace la musica? / Tu, Si, Te = Do you like the music?
+q: A Maria *piace* il mare. / piacciono, piaccio, piacere = Maria likes the sea.
+# To know: sapere or conoscere
+s: sapere is for facts and skills. conoscere is for people and places.
+t: Verb | Use | Example
+t: sapere | a fact | So che è tardi.
+t: sapere + infinitive | a skill | So cucinare.
+t: conoscere | a person, a place | Conosco Anna. Conosco Roma.
+n: In the passato prossimo the meaning shifts: ho saputo (I found out), ho conosciuto (I met).
+v: pres sapere,conoscere
+q: *Conosco* tuo fratello. / So, Sono, Posso = I know your brother.
+q: Non *so* dove abita. / conosco, posso, sono = I don't know where he lives.
+q: *Conosci* Venezia? / Sai, Sei, Puoi = Do you know Venice?
+q: Ieri *ho conosciuto* Maria. / ho saputo, conoscevo, so = Yesterday I met Maria.
+
+== Tenses
+# Which tense when: an overview
+s: Start with the present and the passato prossimo. They cover most of daily life.
+t: Tense | Use | parlare (io)
+t: presente | now, usually, soon | parlo
+t: stare + gerundio | right now | sto parlando
+t: passato prossimo | finished actions | ho parlato
+t: imperfetto | used to, was ...ing | parlavo
+t: trapassato prossimo | had already done | avevo parlato
+t: futuro | will, probably | parlerò
+t: condizionale | would | parlerei
+t: congiuntivo | after "I think that", "I want that" | (che) parli
+t: imperativo | orders, requests | parla!
+t: passato remoto | stories, history books | parlai
+n: A good order to learn them: presente, passato prossimo, imperfetto, futuro, condizionale, imperativo, congiuntivo.
+q: Domani *parlerò* con lui. / parlavo, ho parlato, parlai = Tomorrow I will talk to him.
+q: Ieri *ho parlato* con lui. / parlo, parlerò, parlerei = Yesterday I talked to him.
+q: Da bambino *parlavo* poco. / parlerò, parlo, sto parlando = As a child I used to talk little.
+q: Adesso *sto parlando* al telefono. / parlavo, ho parlato, parlerei = Right now I am talking on the phone.
+# Right now: stare + gerundio
+s: For something happening at this very moment.
+p: sto, stai, sta, stiamo, state, stanno + gerund
+t: Verb type | Gerund | Example
+t: -are → -ando | parlando | sto parlando
+t: -ere → -endo | leggendo | sto leggendo
+t: -ire → -endo | dormendo | sto dormendo
+e: Che cosa stai facendo? = What are you doing?
+e: Il bambino sta dormendo. = The child is sleeping.
+n: Irregular: fare → facendo, dire → dicendo, bere → bevendo. Never use it for future plans: Domani parto, not sto partendo.
+v: prog
+q: Sto *leggendo* un libro. / leggere, leggando, letto = I am reading a book.
+q: Che cosa *stai* facendo? / sei, hai, vai = What are you doing?
+q: Loro stanno *mangiando*. / mangiendo, mangiato, mangiare = They are eating.
+q: Lui sta *bevendo* il caffè. / berendo, bevando, bevuto = He is drinking the coffee.
+# Passato prossimo with avere
+s: The everyday past: what happened and is finished.
+p: ho, hai, ha, abbiamo, avete, hanno + past participle
+t: Verb type | Participle | Example
+t: -are → -ato | parlato | ho parlato
+t: -ere → -uto | venduto | ho venduto
+t: -ire → -ito | dormito | ho dormito
+e: Ieri ho mangiato una pizza. = Yesterday I ate a pizza.
+e: Hai dormito bene? = Did you sleep well?
+n: It covers both "I ate" and "I have eaten". Put già (already), mai (ever) and sempre in the middle: Hai già mangiato?
+v: perf are,ere,ire,isc
+q: Ho *comprato* il pane. / comprare, compro, comprito = I bought the bread.
+q: Noi *abbiamo* dormito bene. / siamo, hanno, avete = We slept well.
+q: Loro hanno *venduto* la casa. / vendato, vendito, vendere = They sold the house.
+q: *Hai* finito? / Sei, Ha, Stai = Have you finished?
+# Passato prossimo with essere
+s: Verbs of movement, change and staying use essere, and the participle agrees with the subject.
+p: sono, sei, è, siamo, siete, sono + participle in -o, -a, -i, -e
+t: Who | andare
+t: Marco | è andato
+t: Anna | è andata
+t: Marco e Anna | sono andati
+t: Anna e Maria | sono andate
+e: Sono andato al mercato. = I went to the market. (a man speaking)
+e: Maria è arrivata ieri. = Maria arrived yesterday.
+n: Main ones: andare, venire, arrivare, partire, tornare, uscire, entrare, stare, rimanere, nascere (to be born), morire (to die), diventare (to become), essere, piacere.
+n: All reflexive verbs use essere too: Mi sono svegliato tardi.
+v: perf andare,venire,arrivare,partire,tornare,uscire,rimanere,essere,stare,svegliarsi,lavarsi
+q: Maria *è andata* a casa. / ha andato, è andato, ha andata = Maria went home.
+q: I ragazzi *sono partiti*. / hanno partito, sono partito, sono partite = The boys left.
+q: Le mie amiche sono *arrivate*. / arrivati, arrivato, arrivata = My (female) friends have arrived.
+q: Marco *si è svegliato* tardi. / si ha svegliato, è svegliato, si è svegliata = Marco woke up late.
+# Irregular past participles
+s: Many common -ere verbs have a short, irregular participle.
+t: Verb | Participle | Verb | Participle
+t: fare | fatto | dire | detto
+t: leggere | letto | scrivere | scritto
+t: vedere | visto | prendere | preso
+t: mettere | messo | chiudere | chiuso
+t: aprire | aperto | scegliere | scelto
+t: bere | bevuto | vivere | vissuto
+t: essere, stare | stato | venire | venuto
+t: rimanere | rimasto | correre | corso
+e: Che cosa hai fatto ieri? = What did you do yesterday?
+e: Ho visto un bel film. = I saw a nice film.
+v: perf irr
+q: Ho *scritto* una lettera. / scrivuto, scrivito, scritta = I wrote a letter.
+q: Hai *visto* Marco? / vedito, veduta, vidi = Have you seen Marco?
+q: Abbiamo *preso* il treno. / prenduto, prendito, presi = We took the train.
+q: Chi ha *aperto* la finestra? / aprito, apruto, aperta = Who opened the window?
+q: Che cosa hai *detto*? / dicuto, dito, dicato = What did you say?
+# Imperfetto: used to, was doing
+s: Background, habits and descriptions in the past. Very regular.
+t:  | parlare | vendere | dormire | essere
+t: io | parlavo | vendevo | dormivo | ero
+t: tu | parlavi | vendevi | dormivi | eri
+t: lui, lei | parlava | vendeva | dormiva | era
+t: noi | parlavamo | vendevamo | dormivamo | eravamo
+t: voi | parlavate | vendevate | dormivate | eravate
+t: loro | parlavano | vendevano | dormivano | erano
+e: Da bambino giocavo nel parco. = As a child I used to play in the park.
+e: Faceva freddo ed ero stanco. = It was cold and I was tired.
+n: Irregular stems: fare → facevo, dire → dicevo, bere → bevevo.
+v: impf
+q: Da bambina *abitavo* a Napoli. / abitavi, abiterò, abito = As a child I used to live in Naples.
+q: Noi *eravamo* stanchi. / eravate, saremo, erano = We were tired.
+q: Mentre *mangiavo*, leggevo. / mangerò, mangiai, mangerei = While I was eating, I was reading.
+q: Ieri *faceva* caldo. / fava, fareva, fa = Yesterday it was hot.
+# Passato prossimo or imperfetto?
+s: One finished event takes the passato prossimo. The scene around it takes the imperfetto.
+t: Passato prossimo | Imperfetto
+t: what happened | what was going on
+t: once, or a set number of times | every day, always, often
+t: ieri, una volta, all'improvviso | mentre, di solito, da bambino
+e: Dormivo quando è arrivato Marco. = I was sleeping when Marco arrived.
+e: Ogni estate andavamo al mare. = Every summer we used to go to the seaside.
+e: L'estate scorsa siamo andati al mare. = Last summer we went to the seaside.
+q: Mentre studiavo, *è arrivata* Anna. / arrivava, arriva, arriverà = While I was studying, Anna arrived.
+q: Da bambino *andavo* sempre al parco. / sono andato, andrò, vado = As a child I always used to go to the park.
+q: Ieri *ho comprato* un libro. / compravo, compro, comprerò = Yesterday I bought a book.
+q: *Pioveva* quando sono uscito. / Ha piovuto, Pioverà, Piove = It was raining when I went out.
+# Trapassato prossimo: had done
+s: The past before the past.
+p: avevo / ero (imperfetto) + past participle
+e: Quando sono arrivato, il treno era già partito. = When I arrived, the train had already left.
+e: Non avevo mai visto il mare. = I had never seen the sea.
+n: Choose avere or essere exactly as in the passato prossimo.
+v: plup
+q: Il treno *era* già partito. / aveva, è, ha = The train had already left.
+q: *Avevo* già mangiato. / Ero, Ho avuto, Avrò = I had already eaten.
+q: Maria era già *uscita*. / uscito, uscire, usciva = Maria had already gone out.
+# Futuro: will
+s: One set of endings for every verb. -are verbs change a to e.
+t:  | parlare | vendere | dormire
+t: io | parlerò | venderò | dormirò
+t: tu | parlerai | venderai | dormirai
+t: lui, lei | parlerà | venderà | dormirà
+t: noi | parleremo | venderemo | dormiremo
+t: voi | parlerete | venderete | dormirete
+t: loro | parleranno | venderanno | dormiranno
+e: Domani partirò per Roma. = Tomorrow I will leave for Rome.
+e: Saranno le otto. = It must be about eight.
+n: Irregular stems: essere → sarò, avere → avrò, andare → andrò, fare → farò, potere → potrò, dovere → dovrò, volere → vorrò, venire → verrò, vedere → vedrò, bere → berrò.
+n: For near plans the present is just as good: Domani parto.
+v: fut
+q: Domani *andremo* al mare. / andaremo, siamo andati, andavamo = Tomorrow we will go to the seaside.
+q: Un giorno *parlerò* bene. / parlarò, parlero, parlavo = One day I will speak well.
+q: Loro *saranno* a casa. / esseranno, sarano, erano = They will be at home.
+q: Tu *verrai* alla festa? / venirai, sei venuto, venivi = Will you come to the party?
+# Condizionale: would
+s: For polite requests, wishes and advice. Same stems as the future.
+t:  | parlare | volere | essere
+t: io | parlerei | vorrei | sarei
+t: tu | parleresti | vorresti | saresti
+t: lui, lei | parlerebbe | vorrebbe | sarebbe
+t: noi | parleremmo | vorremmo | saremmo
+t: voi | parlereste | vorreste | sareste
+t: loro | parlerebbero | vorrebbero | sarebbero
+e: Vorrei un caffè. = I would like a coffee.
+e: Potresti aiutarmi? = Could you help me?
+e: Dovresti dormire. = You should sleep.
+n: Mind the double m: parleremo (we will speak) but parleremmo (we would speak).
+v: cond
+q: *Vorrei* un bicchiere d'acqua. / Vorrò, Voglia, Vorrebbe = I would like a glass of water.
+q: *Potresti* aprire la porta? / Potrei, Poteresti, Puoti = Could you open the door?
+q: Noi *mangeremmo* volentieri. / mangeremo, mangiamo, mangereste = We would gladly eat.
+q: Mi *piacerebbe* viaggiare. / piacerò, piacerebbero, piacerei = I would like to travel.
+# Imperativo: orders and requests
+s: Telling someone to do something, or asking politely with per favore.
+t:  | parlare | prendere | dormire | finire
+t: tu | parla! | prendi! | dormi! | finisci!
+t: Lei (formal) | parli! | prenda! | dorma! | finisca!
+t: noi (let's) | parliamo! | prendiamo! | dormiamo! | finiamo!
+t: voi | parlate! | prendete! | dormite! | finite!
+e: Aspetta un momento! = Wait a moment!
+e: Andiamo! = Let's go!
+e: Non parlare! = Don't talk! (to a friend)
+n: To tell one friend not to do something: non + infinitive. Non mangiare! With the others just add non: Non mangiate!
+n: Irregular tu forms: sii (be), abbi (have), vai or va' (go), fai or fa' (do), di' (say), dai or da' (give), stai or sta' (stay), vieni (come).
+n: Small pronouns join the end: Dammi! (give me), Scusami! (excuse me), Svegliati! (wake up). The formal form keeps them in front: Mi scusi.
+v: imp
+q: Marco, *aspetta*! / aspetti, aspettare, aspetto = Marco, wait!
+q: Signora, *prenda* questo posto. / prendi, prende, prendere = Madam, take this seat.
+q: Luca, non *correre*! / corri, corra, correte = Luca, don't run!
+q: Ragazzi, *aprite* i libri. / apri, apra, aprono = Guys, open your books.
+# Congiuntivo: after "I think that"
+s: After opinions, wishes, doubts and feelings about someone else.
+t:  | parlare | vendere | dormire | essere | avere
+t: che io, tu, lui | parli | venda | dorma | sia | abbia
+t: che noi | parliamo | vendiamo | dormiamo | siamo | abbiamo
+t: che voi | parliate | vendiate | dormiate | siate | abbiate
+t: che loro | parlino | vendano | dormano | siano | abbiano
+e: Penso che sia tardi. = I think it is late.
+e: Voglio che tu venga con me. = I want you to come with me.
+e: Spero che voi stiate bene. = I hope you are well.
+n: Triggers: penso che, credo che, voglio che, spero che, è importante che, prima che, sebbene. Not after so che or è vero che, which state facts.
+n: If both halves have the same subject, use di + infinitive: Penso di partire (I am thinking of leaving).
+v: subj
+q: Penso che Marco *sia* a casa. / è, siano, essere = I think Marco is at home.
+q: Voglio che tu *venga*. / vieni, verrai, venire = I want you to come.
+q: Spero che loro *abbiano* tempo. / avere, abbia, abbiate = I hope they have time.
+q: So che Anna *è* malata. / sia, essere, siano = I know that Anna is ill.
+# Passato remoto: the past of stories
+s: You will meet it in books and history. In conversation most people use the passato prossimo.
+t:  | parlare | dormire | essere | fare
+t: io | parlai | dormii | fui | feci
+t: tu | parlasti | dormisti | fosti | facesti
+t: lui, lei | parlò | dormì | fu | fece
+t: noi | parlammo | dormimmo | fummo | facemmo
+t: voi | parlaste | dormiste | foste | faceste
+t: loro | parlarono | dormirono | furono | fecero
+e: Dante nacque a Firenze. = Dante was born in Florence.
+e: Cesare disse: "Il dado è tratto". = Caesar said: "The die is cast."
+n: For now it is enough to recognise it. In parts of southern Italy you will also hear it in speech.
+v: past
+q: Dante *scrisse* la Divina Commedia. / scriverà, scrivé, scrivò = Dante wrote the Divine Comedy.
+q: I Romani *furono* un grande popolo. / fu, fummo, furno = The Romans were a great people.
+
+== Building sentences
+# Saying no: non, mai, niente, nessuno
+s: non goes straight before the verb. Two negatives are normal.
+p: non + verb
+p: non + verb + mai / niente / nessuno / più / ancora
+e: Non capisco. = I don't understand.
+e: Non mangio mai la carne. = I never eat meat.
+e: Non c'è nessuno. = There is nobody.
+e: Non lavoro più qui. = I don't work here any more.
+n: If mai, niente or nessuno comes first, drop non: Nessuno lo sa (Nobody knows it).
+q: *Non* ho tempo. / No, Niente, Nessuno = I don't have time.
+q: Non vedo *niente*. / nessuno, no, mai = I don't see anything.
+q: Non bevo *mai* il vino. / sempre, no, niente = I never drink wine.
+q: Non abito *più* a Roma. / ancora, mai, niente = I don't live in Rome any more.
+# Asking questions
+s: Keep the word order and raise your voice at the end. No extra "do" is needed.
+t: Question word | Meaning | Example
+t: chi | who | Chi è?
+t: che cosa, che, cosa | what | Che cosa fai?
+t: dove | where | Dove abiti?
+t: quando | when | Quando parti?
+t: come | how | Come stai?
+t: perché | why | Perché ridi?
+t: quanto, quanta, quanti, quante | how much, how many | Quanti anni hai?
+t: quale, quali | which | Quale preferisci?
+e: Parli italiano? = Do you speak Italian?
+n: perché also means "because": Studio perché mi piace.
+q: *Dove* abiti? / Chi, Quando, Quanto = Where do you live?
+q: *Quante* sorelle hai? / Quanti, Quanto, Quanta = How many sisters do you have?
+q: *Quanto* costa? / Quanti, Quale, Come = How much does it cost?
+q: *Chi* viene alla festa? / Che cosa, Quale, Dove = Who is coming to the party?
+# It, him, her, them: lo, la, li, le
+s: Direct object pronouns go before the verb.
+t: Pronoun | Meaning
+t: mi | me
+t: ti | you (one friend)
+t: lo | him, it (m)
+t: la | her, it (f), you (formal)
+t: ci | us
+t: vi | you (several)
+t: li | them (m)
+t: le | them (f)
+e: Compro il pane. Lo compro. = I buy the bread. I buy it.
+e: Vedi Anna? Sì, la vedo. = Do you see Anna? Yes, I see her.
+n: They join the end of an infinitive: Voglio comprarlo, or Lo voglio comprare.
+n: In the passato prossimo lo and la become l' and the participle agrees: Hai visto Anna? Sì, l'ho vista. Le mele? Le ho comprate.
+q: Il libro? *Lo* leggo stasera. / La, Li, Gli = The book? I will read it tonight.
+q: Le chiavi? Non *le* trovo. / li, la, gli = The keys? I can't find them.
+q: Conosci Marco? Sì, *lo* conosco. / gli, la, li = Do you know Marco? Yes, I know him.
+q: La pizza? *L'ho mangiata* io. / L'ho mangiato, La ho mangiate, Gli ho mangiato = The pizza? I ate it.
+# To me, to him, to her: mi, gli, le
+s: Indirect object pronouns: who you give, say or write something to.
+t: Pronoun | Meaning
+t: mi | to me
+t: ti | to you (one friend)
+t: gli | to him, to them
+t: le | to her, to you (formal)
+t: ci | to us
+t: vi | to you (several)
+e: Gli scrivo una lettera. = I am writing him a letter.
+e: Le do il libro. = I am giving her the book.
+n: Verbs that use them: dare, dire, scrivere, telefonare, chiedere, piacere. Italian says telefonare a: Gli telefono.
+n: Together with lo, la, li, le: me lo, te lo, glielo, ce lo, ve lo. Te lo do (I'll give it to you).
+q: Telefono a Maria: *le* telefono. / la, gli, lo = I am phoning Maria: I am phoning her.
+q: *Gli* do il libro (a Marco). / Lo, Le, La = I am giving him the book.
+q: *Mi* dici il tuo nome? / Io, Me, Lo = Will you tell me your name?
+q: *Te lo* do domani. / Ti lo, Lo te, Tu lo = I will give it to you tomorrow.
+# Two small words: ci and ne
+s: ci = there, or about it. ne = of it, of them.
+p: ci replaces a place, or a + something
+p: ne replaces a quantity, or di + something
+e: Vai a Roma? Sì, ci vado domani. = Are you going to Rome? Yes, I am going there tomorrow.
+e: Quante mele vuoi? Ne voglio due. = How many apples do you want? I want two (of them).
+e: Ci penso io. = I will take care of it.
+q: Vai al mercato? Sì, *ci* vado. / ne, lo, si = Are you going to the market? Yes, I am going there.
+q: Quanti caffè bevi? *Ne* bevo tre. / Ci, Li, Lo = How many coffees do you drink? I drink three.
+q: Parli del film? Sì, *ne* parlo. / ci, lo, gli = Are you talking about the film? Yes, I am talking about it.
+# Joining ideas: che, perché, ma, quando
+s: Small words that turn short sentences into long ones.
+t: Word | Meaning | Example
+t: che | who, which, that | il libro che leggo
+t: perché | because | Dormo perché sono stanco.
+t: ma, però | but | È bello, ma caro.
+t: quindi | so | Piove, quindi resto a casa.
+t: quando | when | Quando arrivi, ti chiamo.
+t: mentre | while | Mentre cucino, ascolto la radio.
+t: se | if | Se vuoi, andiamo.
+t: anche se | even if, although | Esco, anche se piove.
+n: che can never be left out: il film che ho visto = the film I saw.
+n: After a preposition use cui: la ragazza con cui parlo (the girl I am talking with).
+q: Il film *che* ho visto è bello. / chi, quale, cui = The film I saw is good.
+q: Resto a casa *perché* piove. / quindi, ma, che = I am staying home because it is raining.
+q: Piove, *quindi* prendo l'ombrello. / perché, ma, anche se = It is raining, so I take the umbrella.
+q: La persona con *cui* lavoro è gentile. / che, chi, quale = The person I work with is kind.
+# If sentences
+s: Real conditions use the normal tenses. Imagined ones use the congiuntivo imperfetto and the condizionale.
+t: Kind | If... | ...then
+t: real | Se piove, | resto a casa.
+t: future | Se avrò tempo, | verrò.
+t: imagined | Se avessi tempo, | verrei.
+e: Se vuoi, andiamo al cinema. = If you like, we can go to the cinema.
+e: Se fossi ricco, viaggerei sempre. = If I were rich, I would always travel.
+n: The forms after se in imagined sentences: fossi, fossi, fosse, fossimo, foste, fossero (essere); avessi, avessi, avesse, avessimo, aveste, avessero (avere).
+q: Se piove, *resto* a casa. / resterei, restassi, restare = If it rains, I stay at home.
+q: Se avessi tempo, *verrei*. / venissi, sono venuto, venga = If I had time, I would come.
+q: Se *fossi* ricco, viaggerei. / sarei, sarò, fui = If I were rich, I would travel.
+# People in general: si
+s: si + verb means "one", "you" or "people".
+p: si + verb in the lui form
+p: si + verb in the loro form, with a plural thing
+e: In Italia si mangia bene. = In Italy people eat well.
+e: Qui si parla inglese. = English is spoken here.
+e: Si vendono libri. = Books are sold here.
+q: Come *si dice* "dog" in italiano? / dice, si dico, ci dice = How do you say "dog" in Italian?
+q: In Italia *si mangia* bene. / ci mangia, si mangi, mangia si = In Italy people eat well.
+q: Qui si *vendono* scarpe. / vendere, vendete, vendiamo = Shoes are sold here.

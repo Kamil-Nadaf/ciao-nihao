@@ -1,7 +1,7 @@
 """Builds the web app into ../site from the language packs in packs/<code>/.
 
     python3 build.py                 site/ for Docker and GitHub Pages
-    python3 build.py --single FILE   one self-contained HTML file with the words, dictionary and audio inside
+    python3 build.py --preview DIR   the same app in a few files, with the audio packed in
 
 Audio clips are made first by gen_audio.py. Words without a clip use the device's own voice.
 """
@@ -25,6 +25,91 @@ def fnv(t):                                   # must match fnv() in app.js; name
     for x in b:
         h = ((h ^ x) * 16777619) & 0xffffffff
     return f'{h:08x}-{len(b):x}'
+
+
+def load_grammar(code):
+    """packs/<code>/grammar.txt: the marks are explained at the top of that file."""
+    out, sec, g, keys = [], '', None, set()
+    for n, line in enumerate(read('packs', code, 'grammar.txt').split('\n'), 1):
+        line = line.rstrip()
+        if not line or line.startswith('//'):
+            continue
+        where = f'{code}/grammar.txt line {n}'
+        if line.startswith('== '):
+            sec = line[3:]
+            continue
+        if line.startswith('# '):
+            key = re.sub(r'[^a-z0-9]+', '-', norm(line[2:])).strip('-')
+            assert key not in keys, f'{where}: two lessons have the same title'
+            keys.add(key)
+            g = {'k': key, 's': sec, 't': line[2:], 'd': '', 'b': [], 'q': []}
+            out.append(g)
+            continue
+        mark, body = line[0], line[2:].strip()
+        assert line[1:2] == ':' and g, f'{where}: {line}'
+        if mark == 's':
+            g['d'] = body
+        elif mark in 'pn':
+            g['b'].append([mark, body])
+        elif mark == 't':
+            row = [c.strip() for c in line[2:].split(' | ')] if not line[2:].strip().startswith('|') else [''] + [c.strip() for c in line[2:].strip()[1:].split(' | ')]
+            if g['b'] and g['b'][-1][0] == 't':
+                assert len(row) == len(g['b'][-1][1][0]), f'{where}: this row has {len(row)} cells, the head has {len(g["b"][-1][1][0])}'
+                g['b'][-1][1].append(row)
+            else:
+                g['b'].append(['t', [row]])
+        elif mark == 'e':
+            it, en = body.split(' = ', 1)
+            g['b'].append(['e', it.strip(), en.strip()])
+        elif mark == 'v':
+            t, _, v = body.partition(' ')
+            g['v'] = [t, [x for x in v.split(',') if x]]
+        elif mark == 'q':
+            left, en = body.rsplit(' = ', 1)
+            sent, wrong = left.rsplit(' / ', 1)
+            a, ans, b = sent.split('*')
+            wrong = [w.strip() for w in wrong.split(',')]
+            assert len(wrong) == 3 and len({w.lower() for w in wrong + [ans]}) == 4, f'{where}: needs three different wrong answers'
+            g['q'].append({'p': (a + ans + b).strip(), 'm': [len(a), len(ans)], 'o': wrong, 'e': en})
+        else:
+            raise SystemExit(f'{where}: unknown mark {mark}')
+    return out
+
+
+def conjugate(info, rows, inf, aux, ger, pp, cells):
+    """All tenses of one verb. Must match conjugate() in app.js."""
+    f = dict(zip(('pres', 'impf', 'fut', 'cond', 'subj', 'past', 'imp'), cells))
+    prog, a = rows[info['progressive']], rows[info['aux'][aux[0]]]
+    refl = [x + ' ' for x in info['reflexive']] if f['pres'][0].startswith(info['reflexive'][0] + ' ') else [''] * 6
+    part = [pp] * 6 if aux[0] == 'a' else [pp + '/a'] * 3 + [pp[:-1] + 'i/e'] * 3
+    f['prog'] = [refl[i] + prog['pres'][i] + ' ' + ger for i in range(6)]
+    f['perf'] = [refl[i] + a['pres'][i] + ' ' + part[i] for i in range(6)]
+    f['plup'] = [refl[i] + a['impf'][i] + ' ' + part[i] for i in range(6)]
+    return f
+
+
+def load_verbs(code, info):
+    names = ('pres', 'impf', 'fut', 'cond', 'subj', 'past', 'imp')
+    raw = {l.split('\t')[0]: l.split('\t')[1:] for l in read('packs', code, 'verbs.txt').strip().split('\n')}
+    rows = {v: dict(zip(names, [c.split(',') for c in r[3:]])) for v, r in raw.items()}
+    out = []
+    for line in read('packs', code, 'verbs_core.txt').strip().split('\n'):
+        if line.startswith('#'):
+            continue
+        g, v, e, aux, flags = line.split('|')
+        r = raw[v]
+        assert r[0] == aux and g in info['groups'], f'{code}/verbs_core.txt: {line}'
+        f = conjugate(info, rows, v, aux, r[1], r[2], [c.split(',') for c in r[3:]])
+        for k, fl in (('imp', 'ni'), ('prog', 'np')):
+            if fl in flags.split():
+                del f[k]
+        out.append({'v': v, 'e': e, 'g': g, 'a': aux, 'ger': r[1], 'pp': r[2], 'f': f, **({'only': [2, 5]} if '3' in flags.split() else {})})
+    return out
+
+
+def spoken(form):
+    """sono andato/a -> sono andato; vai|va' -> vai"""
+    return re.sub(r'/\w+', '', form.split('|')[0])
 
 
 def load_pack(code):
@@ -67,14 +152,46 @@ def load_pack(code):
                 marks.append([len(plain), len(part), by_bare[norm(part)]])
             plain += part
         sentences.append({'p': plain, 'e': e, 'l': f't{t}', 'm': marks})
-    pk.update(topics=topics, vocab=vocab, sentences=sentences, grammar=json.loads(read('packs', code, 'grammar.json')))
+    pk.update(topics=topics, vocab=vocab, sentences=sentences, grammar=load_grammar(code))
     pk['dict'] = os.path.exists(os.path.join(H, 'packs', code, 'dict.txt'))
+    pk['verbs'] = load_verbs(code, pk['verbInfo']) if 'verbInfo' in pk else []
+    info = pk.get('verbInfo', {'tenses': []})
+    for g in pk['grammar']:
+        if 'v' in g:
+            assert g['v'][0] in {t['k'] for t in info['tenses']}, f'{code}/grammar.txt: "{g["t"]}" drills an unknown tense'
+            for x in g['v'][1]:
+                assert x in info['groups'] or any(x == v['v'] for v in pk['verbs']), f'{code}/grammar.txt: "{g["t"]}" drills an unknown verb {x}'
     return pk
 
 
 def clips(pk):
     """Every text that gets a recorded clip."""
-    return list(dict.fromkeys([v['h'] for v in pk['vocab']] + [s['p'] for s in pk['sentences']] + [pk['test']]))
+    t = [v['h'] for v in pk['vocab']] + [s['p'] for s in pk['sentences']] + [pk['test']]
+    for g in pk['grammar']:
+        t += [say(b[1]) for b in g['b'] if b[0] == 'e'] + [say(q['p']) for q in g['q']]
+    return list(dict.fromkeys(t))
+
+
+AUDIO_TENSES = ('pres', 'perf', 'impf', 'fut')           # the other tenses use the device's voice
+
+
+def verb_clips(pk):
+    had = set(clips(pk))
+    return [t for t in dict.fromkeys([v['v'] for v in pk['verbs']] + [spoken(f) for v in pk['verbs'] for k in AUDIO_TENSES for f in v['f'][k]]) if t not in had]
+
+
+def say(t):                                   # must match sayable() in app.js
+    return re.sub(r'\s*\([^)]*\)', '', t).strip()
+
+
+def look_up(code):
+    """verbs_all.txt with the shared start of each verb's forms taken out, which halves the download."""
+    out = []
+    for l in read('packs', code, 'verbs_all.txt').strip().split('\n'):
+        f = l.split('\t')
+        pre = os.path.commonprefix([x for c in f[4:] for x in re.split('[,|]', c) if x])
+        out.append('\t'.join(f[:4] + [pre] + [','.join('|'.join(y[len(pre):] if y else '-' for y in x.split('|')) for x in c.split(',')) for c in f[4:]]))
+    return '\n'.join(out)
 
 
 def js(o):
@@ -90,35 +207,50 @@ LAT = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+
 EXT = 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF'
 
 
+def write_pack(to, p):
+    c = p['code']
+
+    def put(name, text):
+        open(os.path.join(to, name), 'w', encoding='utf8').write(text)
+    put(c + '.js', f"window.PACKS=window.PACKS||{{}};window.PACKS[{js(c)}]={js(p)};\n")
+    if p['dict']:
+        put(c + '-dict.js', f"window.LDICT=window.LDICT||{{}};window.LDICT[{js(c)}]={js(read('packs', c, 'dict.txt'))};\n")
+    if p['verbs']:
+        put(c + '-verbs.js', f"window.LVERBS=window.LVERBS||{{}};window.LVERBS[{js(c)}]={js(look_up(c))};\n")
+
+
 def main():
     codes = sorted(d for d in os.listdir(os.path.join(H, 'packs')) if os.path.isfile(os.path.join(H, 'packs', d, 'pack.json')))
     codes.sort(key=lambda c: c != 'it')       # Italian is the default language
     packs = [load_pack(c) for c in codes]
     for pk in packs:
         have = {os.path.basename(f)[:-4] for f in glob.glob(os.path.join(SITE, 'audio', pk['code'], '*.mp3'))}
-        want = {fnv(t): t for t in clips(pk)}
+        want = {fnv(t): t for t in clips(pk) + verb_clips(pk)}
         pk['audio'] = sorted(have & set(want))
-        print(f"{pk['name']}: {len(pk['vocab'])} words, {len(pk['topics'])} topics, {len(pk['sentences'])} sentences, {len(pk['audio'])}/{len(want)} clips"
+        print(f"{pk['name']}: {len(pk['vocab'])} words, {len(pk['topics'])} topics, {len(pk['sentences'])} sentences, {len(pk['grammar'])} lessons, {sum(len(g['q']) for g in pk['grammar'])} exercises, {len(pk['verbs'])} verbs, {len(pk['audio'])}/{len(want)} clips"
               + (f", {len(have - set(want))} unused clips" if have - set(want) else ''))
     fonts = ''.join(font('IBM Plex Sans', f'ibm-plex-sans-{s}-{w}-normal.woff2', w, r) for w in (400, 600) for s, r in (('latin', LAT), ('latin-ext', EXT)))
     fonts += ''.join(font('IBM Plex Serif', f'ibm-plex-serif-{s}-600-normal.woff2', 600, r) for s, r in (('latin', LAT), ('latin-ext', EXT)))
     lst = [{'code': p['code'], 'name': p['name'], 'flag': p['flag'], 'words': len(p['vocab'])} for p in packs]
     page = read('index.tpl.html').replace('/*FONTS*/', fonts).replace('/*CSS*/', read('style.css')).replace('/*PACKLIST*/', js(lst)).replace('/*APP*/', read('app.js').replace('</script', '<\\/script'))
 
-    if '--single' in sys.argv:
-        out = sys.argv[sys.argv.index('--single') + 1]
-        audio = {a: base64.b64encode(open(os.path.join(SITE, 'audio', p['code'], a + '.mp3'), 'rb').read()).decode() for p in packs for a in p['audio']}
-        inl = 'window.SINGLE=1;window.PACKS=' + js({p['code']: p for p in packs}) + ';window.LDICT=' + js({p['code']: read('packs', p['code'], 'dict.txt') for p in packs if p['dict']}) + ';window.AUDIODATA=' + js(audio) + ';'
-        open(out, 'w', encoding='utf8').write(page.replace('<!--PWA-->\n', '').replace('</title>', '</title>\n<meta name="claude:search" content="Language practice app, starting with Italian: flash cards with spaced repetition, quizzes, listening, typing, a sentence builder, an offline dictionary and the learner\'s own word lists. Looks like a warm ruled exercise book.">', 1).replace('<!--INLINE-->', f'<script>{inl}</script>'))
-        print('wrote', out, os.path.getsize(out) // 1024, 'KB')
+    if '--preview' in sys.argv:               # a few files with the audio packed in, for places that cannot serve the mp3 folder
+        out = sys.argv[sys.argv.index('--preview') + 1]
+        os.makedirs(os.path.join(out, 'packs'), exist_ok=True)
+        tag = '<meta name="claude:search" content="Language practice app, starting with Italian: flash cards with spaced repetition, quizzes, grammar lessons, verb tables and conjugation drills, an offline dictionary and the learner\'s own word lists. Looks like a warm ruled exercise book.">'
+        open(os.path.join(out, 'index.html'), 'w', encoding='utf8').write(page.replace('<!--PWA-->\n', '').replace('</title>', '</title>\n' + tag, 1).replace('<!--INLINE-->', '<script>window.PREVIEW=1;</script>'))
+        for p in packs:
+            write_pack(os.path.join(out, 'packs'), p)
+            words = {fnv(t) for t in clips(p)}
+            for name, keys in (('audio', [a for a in p['audio'] if a in words]), ('audio-verbs', [a for a in p['audio'] if a not in words])):
+                d = {a: base64.b64encode(open(os.path.join(SITE, 'audio', p['code'], a + '.mp3'), 'rb').read()).decode() for a in keys}
+                open(os.path.join(out, 'packs', f"{p['code']}-{name}.js"), 'w', encoding='utf8').write('window.AUDIODATA=Object.assign(window.AUDIODATA||{},' + js(d) + ');\n')
         return
     pwa = '<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" href="icon-192.png">\n<link rel="apple-touch-icon" href="icon-192.png">'
     os.makedirs(os.path.join(SITE, 'packs'), exist_ok=True)
     open(os.path.join(SITE, 'index.html'), 'w', encoding='utf8').write(page.replace('<!--PWA-->', pwa).replace('<!--INLINE-->\n', ''))
     for p in packs:
-        open(os.path.join(SITE, 'packs', p['code'] + '.js'), 'w', encoding='utf8').write(f"window.PACKS=window.PACKS||{{}};window.PACKS[{js(p['code'])}]={js(p)};\n")
-        if p['dict']:
-            open(os.path.join(SITE, 'packs', p['code'] + '-dict.js'), 'w', encoding='utf8').write(f"window.LDICT=window.LDICT||{{}};window.LDICT[{js(p['code'])}]={js(read('packs', p['code'], 'dict.txt'))};\n")
+        write_pack(os.path.join(SITE, 'packs'), p)
     for f in glob.glob(os.path.join(H, 'pwa', '*')):
         shutil.copy(f, SITE)
 

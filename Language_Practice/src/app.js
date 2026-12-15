@@ -24,7 +24,7 @@ const flat=s=>norm(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize(
 
 /* ---------- saved state ---------- */
 const KEY='language-practice.v1';
-const newLang=()=>({start:todayStr(),cards:{},log:{},custom:[],read:{},scope:[],list:'',goal:{label:'',date:'',per:10}});
+const newLang=()=>({start:todayStr(),cards:{},log:{},custom:[],read:{},scope:[],list:'',goal:{label:'',date:'',per:10},gr:{},vb:{},vd:{t:['pres'],g:[],m:'pick'}});
 const defaults=()=>({v:1,cur:window.PACKLIST[0].code,profile:{name:''},langs:[],L:{},
   set:{theme:'auto',accent:'amber',dir:'auto',rate:1,autoSpeak:true,accents:false,article:false,len:20,weak:false,learned:true}});
 let S=null,storeOK=true;
@@ -35,7 +35,7 @@ let saveTimer=null;
 function saveNow(){clearTimeout(saveTimer);saveTimer=null;try{localStorage.setItem(KEY,JSON.stringify(S));storeOK=true}catch(e){storeOK=false}}
 function save(){clearTimeout(saveTimer);saveTimer=setTimeout(saveNow,150)}
 /* two open tabs: take over what the other tab saved instead of overwriting it later */
-window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue&&!saveTimer){try{const o=JSON.parse(e.newValue);if(o&&o.set&&o.L){const same=o.cur===S.cur;S=o;if(same){buildWords();if(['home','cards','topics','topic','add','dict','quiz'].includes(view)&&!$('#layer').innerHTML&&!document.activeElement.matches('input,textarea,select'))render()}else boot()}}catch(x){}}});
+window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue&&!saveTimer){try{const o=JSON.parse(e.newValue);if(o&&o.set&&o.L){const same=o.cur===S.cur;S=o;if(same){buildWords();if(['home','cards','topics','topic','add','dict','quiz','grammar','lesson','verbs','verb','drill'].includes(view)&&!$('#layer').innerHTML&&!document.activeElement.matches('input,textarea,select'))render()}else boot()}}catch(x){}}});
 window.addEventListener('pagehide',()=>{if(saveTimer)saveNow()});
 
 /* ---------- theme ---------- */
@@ -55,7 +55,7 @@ const idOf=h=>norm(h);
 const genderOf=c=>{const m=/ \((m|f)\)$/.exec(c.h||'');return m?m[1]:''};
 const clean=h=>String(h||'').replace(/ \((m|f)\)$/,'').trim();
 function buildWords(){
-  P=S.L[S.cur]||(S.L[S.cur]=newLang());
+  P=S.L[S.cur]=Object.assign(newLang(),S.L[S.cur]);
   V=[];BYID={};BYKEY={};LISTS=PK.topics.map(t=>({k:t.k,t:t.t}));
   const add=v=>{if(BYID[v.id])return;V.push(v);BYID[v.id]=v;[v.h,v.b].forEach(x=>{const k=flat(x);if(!BYKEY[k])BYKEY[k]=v})};
   PK.vocab.forEach(w=>add({id:idOf(w.h),h:w.h,...splitArt(w.h),g:w.g||'',pl:w.pl||'',e:w.e,em:w.em||'',l:w.l}));
@@ -70,11 +70,12 @@ const inList=k=>V.filter(v=>v.l===k);
 function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error(src));document.head.appendChild(s)})}
 window.PACKS=window.PACKS||{};window.LDICT=window.LDICT||{};
 async function boot(){
-  stopAudio();ST=QZ=TY=SB=null;DIC=null;DICP=null;closeSheet();
+  stopAudio();ST=QZ=TY=SB=null;DIC=null;DICP=null;LV=null;closeSheet();
   const info=window.PACKLIST.find(p=>p.code===S.cur);
   if(info){if(!window.PACKS[S.cur]){try{await loadScript('packs/'+S.cur+'.js')}catch(e){$('#view').innerHTML='<section class="card"><b>The word list did not load.</b><p class="small muted">Check the connection, then reload the page.</p></section>';return}}PK=window.PACKS[S.cur]}
   else{const c=S.langs.find(l=>l.code===S.cur);if(!c){S.cur=window.PACKLIST[0].code;return boot()}
-    PK={code:c.code,name:c.name,native:c.name,flag:'',hello:'',tts:c.tts,accents:'',articles:[],articleQuiz:[],topics:[],vocab:[],sentences:[],grammar:[],audio:[],own:1}}
+    PK={code:c.code,name:c.name,native:c.name,flag:'',hello:'',tts:c.tts,accents:'',articles:[],articleQuiz:[],topics:[],vocab:[],sentences:[],grammar:[],verbs:[],audio:[],own:1}}
+  if(window.PREVIEW&&PK.audio.length)loadScript('packs/'+PK.code+'-audio.js').catch(()=>{});
   buildWords();findVoice();view='home';vp={};render();window.scrollTo(0,0)}
 
 /* ---------- speech: recorded clip, then the device's voice, then an online voice ---------- */
@@ -90,11 +91,14 @@ function playUrl(u,fail){const id=seq,a=new Audio(u);curA=a;a.playbackRate=S.set
   const f=err=>{if(done||id!==seq)return;done=true;if(err&&err.name==='NotAllowedError')return;if(fail)fail()};
   a.onerror=()=>f();const p=a.play();if(p&&p.catch)p.catch(f)}
 function speakDevice(t){if(!voice)return false;try{const u=new SpeechSynthesisUtterance(t);u.lang=voice.lang;u.voice=voice;u.rate=S.set.rate*.95;speechSynthesis.speak(u);return true}catch(e){return false}}
-function speak(t){stopAudio();
-  const online=()=>{if(!PK.tts)return toast('No voice is set for this language');
-    playUrl('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl='+encodeURIComponent(PK.tts.split('-')[0])+'&q='+encodeURIComponent(t),()=>toast('No '+PK.name+' voice on this device. Add one in its speech settings.'))};
+/* quiet: played by itself, so say nothing if this device has no voice */
+function speak(t,quiet){stopAudio();
+  const online=()=>{if(!PK.tts)return quiet||toast('No voice is set for this language');
+    playUrl('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl='+encodeURIComponent(PK.tts.split('-')[0])+'&q='+encodeURIComponent(t),()=>quiet||toast('No '+PK.name+' voice on this device. Add one in its speech settings.'))};
   const rest=()=>{if(!speakDevice(t))online()};
-  const k=fnv(t);if(AU.has(k)){const d=window.AUDIODATA&&window.AUDIODATA[k];playUrl(d?'data:audio/mpeg;base64,'+d:'audio/'+PK.code+'/'+k+'.mp3',rest)}else rest()}
+  const k=fnv(t);if(!AU.has(k))return rest();
+  if(!window.PREVIEW)return playUrl('audio/'+PK.code+'/'+k+'.mp3',rest);
+  const d=window.AUDIODATA&&window.AUDIODATA[k];d?playUrl('data:audio/mpeg;base64,'+d,rest):rest()}
 
 /* ---------- spaced repetition (same schedule as the HSK app) ---------- */
 const IV=[0,6,24,48,96,168];
@@ -120,23 +124,24 @@ function streak(){let n=0,d=todayStr();const act=k=>{const l=P.log[k];return l&&
 function accuracy(){let ok=0,bad=0;Object.values(P.cards).forEach(c=>{ok+=c.ok;bad+=c.bad});return ok+bad?Math.round(100*ok/(ok+bad)):null}
 
 /* ---------- router and shared UI ---------- */
-let view='home',vp={},prev=['home',{}],ST=null,QZ=null,TY=null,SB=null;
+let PRE=false,view='home',vp={},prev=['home',{}],ST=null,QZ=null,TY=null,SB=null;
 const I=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const TABS=[['home','Today',I('<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/>')],['cards','Cards',I('<rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 7V5a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-4"/>')],
-  ['topics','Topics',I('<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/>')],['quiz','Quiz',I('<circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5"/>')],
-  ['add','My words',I('<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>')],['dict','Dictionary',I('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>')]];
+  ['topics','Topics',I('<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/>')],['grammar','Grammar',I('<path d="M5 4h14M5 9h9M5 14h14M5 19h6"/><path d="M15 19l2 2 4-5"/>')],['quiz','Quiz',I('<circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5"/>')],
+  ['add','<span class="dx">My w</span><span class="mx">W</span>ords',I('<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>')],['dict','Dict<span class="dx">ionary</span>',I('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>')]];
 const w=(t,c)=>`<span class="word ${c||''}" lang="${esc(PK.tts||'')}" dir="auto">${esc(t)}</span>`;
 const gTag=v=>v.g?` <span class="mini">(${v.g==='m'?'masc.':'fem.'})</span>`:'';
-function go(v,p){view=v;vp=p||{};clearTimeout(sugT);stopAudio();render();window.scrollTo(0,0)}
+function go(v,p){if(window.PREVIEW&&!PRE&&['grammar','verbs','verb','drill'].includes(v)&&PK.verbs.length){PRE=true;loadScript('packs/'+PK.code+'-audio-verbs.js').catch(()=>{})}
+  view=v;vp=p||{};clearTimeout(sugT);stopAudio();render();window.scrollTo(0,0)}
 function mount(h){$('#view').innerHTML=h}
 function render(){
-  const cur={topic:'topics',study:'cards',qz:'quiz',qres:'quiz',type:'quiz',build:'quiz',me:''}[view];const c=cur===undefined?view:cur;
+  const g_=QZ&&QZ.from||TY&&TY.from,cur={topic:'topics',study:'cards',lesson:'grammar',verbs:'grammar',verb:'grammar',drill:'grammar',qz:g_||'quiz',qres:g_||'quiz',type:g_||'quiz',build:'quiz',me:''}[view];const c=cur===undefined?view:cur;
   $('#tabs').innerHTML=`<button class="sbrand" data-act="langs" aria-label="Change language"><b>${esc(PK.native)}</b><span>Language Practice</span></button>`+
-    TABS.map(t=>`<button class="tab" data-act="tab" data-v="${t[0]}" ${t[0]===c?'aria-current="page"':''}>${t[2]}<span class="n">${t[1]}</span></button>`).join('');
-  const me=$('#me'),show=['home','cards','topics','quiz','add','dict'].includes(view);me.hidden=!show;document.body.classList.toggle('hasme',show);
+    TABS.filter(t=>t[0]!=='grammar'||PK.grammar.length).map(t=>`<button class="tab" data-act="tab" data-v="${t[0]}" ${t[0]===c?'aria-current="page"':''}>${t[2]}<span class="n">${t[1]}</span></button>`).join('');
+  const me=$('#me'),show=['home','cards','topics','grammar','quiz','add','dict'].includes(view);me.hidden=!show;document.body.classList.toggle('hasme',show);
   me.textContent=(S.profile.name||PK.native).trim().charAt(0).toUpperCase()||'A';
   document.body.classList.toggle('w',view==='home');
-  ({home:vHome,cards:vCards,topics:vTopics,topic:vTopic,quiz:vQuiz,add:vAdd,dict:vDict,study:vStudy,qz:vQz,qres:vQres,type:vType,build:vBuild,me:vMe})[view]()}
+  ({home:vHome,cards:vCards,topics:vTopics,topic:vTopic,quiz:vQuiz,add:vAdd,dict:vDict,study:vStudy,qz:vQz,qres:vQres,type:vType,build:vBuild,me:vMe,grammar:vGrammar,lesson:vLesson,verbs:vVerbs,verb:vVerb,drill:vDrill})[view]()}
 let toastT=null;
 function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;document.body.appendChild(d);clearTimeout(toastT);toastT=setTimeout(()=>d.remove(),2600)}
 let lastFocus=null;
@@ -159,6 +164,7 @@ function vHome(){
   const tasks=[{t:'Learn new words',s:`${Math.min(l.new,tg)} of ${tg}`,d:l.new>=tg||!un},{t:'Review what is due',s:due?`${due} waiting`:'Nothing due now',d:!due&&l.rev+l.new>0},
     {t:'Quiz yourself',s:`${Math.min(l.qn,20)} of 20 questions`,d:l.qn>=20},{t:'Type 5 words from memory',s:`${l.ty} typed`,d:l.ty>=5}];
   if(PK.sentences.length)tasks.push({t:'Build 5 sentences',s:`${l.sb} built`,d:l.sb>=5});
+  if(PK.grammar.length)tasks.push({t:'Answer 10 grammar questions',s:`${Math.min(l.gq||0,10)} of 10`,d:(l.gq||0)>=10});
   const weak=V.filter(isWeak).sort((a,b)=>(P.cards[b.id].bad-P.cards[b.id].ok)-(P.cards[a.id].bad-P.cards[a.id].ok)).slice(0,8),acc=accuracy(),k=known(V);
   mount(`${brand}
   ${storeOK?'':'<section class="card small" style="color:var(--bad)">This browser is not letting the app save. Progress will be lost when you close the page.</section>'}
@@ -173,7 +179,7 @@ function vHome(){
   ${weak.length?`<section class="sec"><h2>Weak spots</h2><div class="card"><div class="weak">${weak.map(v=>`<span>${esc(v.h)}</span>`).join('')}</div><div style="height:12px"></div><button class="btn block" data-act="weak">Drill weak words</button></div></section>`:''}
   </div><div class="hc">
   <section class="sec"><h2>Topics</h2>${LISTS.map((x,i)=>{const a=inList(x.k);return `<button class="lesson" data-act="topic" data-k="${esc(x.k)}"><div class="lt"><span class="ln">${x.own?'+':i+1}</span><span class="nm">${esc(x.t)}</span><span class="ct num">${known(a)}/${a.length}</span></div><div class="bar thin">${bars(a)}</div></button>`}).join('')}</section>
-  <section class="sec"><h2>More</h2><div class="row wrap">${PK.grammar.length?'<button class="btn" data-act="grammar">Grammar basics</button>':''}<button class="btn" data-act="tab" data-v="add">+ Add words</button></div></section>
+  <section class="sec"><h2>More</h2><div class="row wrap">${PK.grammar.length?'<button class="btn" data-act="tab" data-v="grammar">Grammar</button><button class="btn" data-act="tab" data-v="verbs">Verb tables</button>':''}<button class="btn" data-act="tab" data-v="add">+ Add words</button></div></section>
   </div></div>`)}
 
 /* ---------- CARDS ---------- */
@@ -208,12 +214,12 @@ function vStudy(){if(!ST)return go('home');if(!ST.q.length)return endStudy();
     ${rev||d!=='recall'?say(v.h,'Hear it'):''}</section>
   ${intro?'<button class="btn primary block" data-act="intro">Got it, next</button>':rev?'<div class="rate"><button class="btn bad" data-act="rate" data-ok="0">Missed it</button><button class="btn good" data-act="rate" data-ok="1">I knew it</button></div>':'<button class="btn primary block" data-act="flip">Show answer</button>'}
   <p class="tiny muted dx" style="text-align:center">Keys: space to flip, ← missed, → knew it, P to play</p>`);
-  const key=c.id+d+rev;if(ST.spoken!==key){ST.spoken=key;if(!rev&&d==='listen'||rev&&S.set.autoSpeak)speak(v.h)}}
+  const key=c.id+d+rev;if(ST.spoken!==key){ST.spoken=key;if(!rev&&d==='listen'||rev&&S.set.autoSpeak)speak(v.h,rev)}}
 function rate(ok){if(!ST||!ST.flip)return;const c=ST.q.shift();grade(c.id,ok,ST.m==='cram'||ST.m==='weak');
   if(ok){ST.ok++;ST.done++}else{ST.bad++;if(!ST.missed.includes(c.id))ST.missed.push(c.id);ST.q.splice(Math.min(ST.q.length,3),0,{id:c.id,dir:'see'})}
   ST.flip=false;ST.spoken=null;vStudy()}
 function introNext(){const c=ST.q.shift();ST.q.splice(Math.min(ST.q.length,4),0,{id:c.id,dir:'see'});ST.spoken=null;vStudy()}
-const missRow=(h,e,p)=>`<div class="miss-row"><span class="h">${esc(h)}</span><span class="m">${esc(e)}</span>${p===false?'':say(h)}</div>`;
+const missRow=(h,e,a)=>`<div class="miss-row"><span class="h">${esc(h)}</span><span class="m">${esc(e)}</span>${say(a||h)}</div>`;
 function endStudy(){const s=ST,m=(Date.now()-s.t0)/6e4;ST=null;L().t+=m;save();
   mount(`${top_('Session done')}<section class="card res"><div class="big num">${s.ok}</div><div class="muted">cards right, ${s.bad} missed, ${fmtMin(m)}</div></section>
   ${s.missed.length?`<section class="sec"><h2>You missed</h2><div class="card miss">${s.missed.map(i=>BYID[i]).filter(Boolean).map(v=>missRow(v.h,v.e)).join('')}</div></section>`:''}
@@ -234,7 +240,7 @@ function vTopic(){const i=LISTS.findIndex(l=>l.k===vp.k);if(i<0)return go('topic
 const arts=()=>PK.articleQuiz||[];
 const qtypes=()=>[['mix','Mixed','A bit of everything'],['meaning',PK.name+' to English','See the word, pick the meaning'],['word','English to '+PK.name,'See the meaning, pick the word'],['listen','Listening','Hear it, pick the word'],
   ...(arts().length?[['article','Articles: '+arts().join(', '),'Pick the right "the" for each noun']]:[]),...(PK.sentences.length?[['cloze','Fill the gap','Complete the sentence']]:[]),
-  ['type','Type the word','See the English, write it yourself'],['hear','Listen and type','Write what you hear'],...(PK.sentences.length?[['build','Sentence builder','Put the words in order']]:[])];
+  ['type','Type the word','See the English, write it yourself'],['hear','Listen and type','Write what you hear'],...(PK.sentences.length?[['build','Sentence builder','Put the words in order']]:[]),...(PK.verbs.length?[['verbs','Verb forms','Conjugate verbs in the tenses you choose']]:[])];
 function quizItems(){const a=pool();if(S.set.weak)return a.filter(isWeak);if(S.set.learned){const b=a.filter(v=>seen(v.id));if(b.length>=4)return b}return a}
 function quizNote(){const n=quizItems().length,a=pool();if(S.set.weak)return n?`The quiz will use ${plural(n,'weak word')}.`:'No weak words here at the moment.';
   return S.set.learned&&n===a.length&&a.some(v=>!seen(v.id))?'You have not learned enough words here yet, so the quiz uses all of them.':`The quiz will use ${plural(n,'word')}.`}
@@ -261,7 +267,7 @@ function makeQuiz(type,items,n){const r=rank(items),qs=[],base=['meaning','word'
     const q=type==='mix'?(mkQ(v,pick(base))||mkQ(v,pick(['meaning','word','listen']))):mkQ(v,type);if(q)qs.push(q)}
   return qs}
 function startQuiz(type,items){
-  if(type==='build')return startBuild(items);
+  if(type==='build')return startBuild(items);if(type==='verbs')return go('drill');
   items=items||quizItems();
   if(V.length<4){toast('Add at least four words first');return}
   if(type==='article'){const f=a=>a.filter(v=>arts().includes(v.a));items=f(items).length>=4?f(items):f(pool())}
@@ -272,40 +278,43 @@ function startQuiz(type,items){
   QZ={qs,i:0,ok:0,missed:[],ans:null,type,t0:Date.now(),items,spoken:-1};go('qz')}
 const head=(i,n,ok)=>`<div class="topline"><button class="icon" data-act="stop" aria-label="End">✕</button><div class="bar"><i class="k" style="width:${100*i/n}%"></i></div><span class="score">${Math.min(i+1,n)}/${n}, ${ok} right</span></div>`;
 function vQz(){if(!QZ)return go('quiz');if(QZ.i>=QZ.qs.length)return go('qres');
-  const q=QZ.qs[QZ.i],v=BYID[q.id],done=QZ.ans!==null,pr=q.pr,good=done&&QZ.ans===q.a;
+  const q=QZ.qs[QZ.i],v=BYID[q.id]||{h:'',e:''},done=QZ.ans!==null,pr=q.pr,good=done&&QZ.ans===q.a;
   const two=q.opts.every(o=>o.t.length<13);
   mount(`${head(QZ.i,QZ.qs.length,QZ.ok)}<section class="card q-prompt"><span class="muted small">${esc(pr.tag)}</span>
     ${pr.audio?`<button class="play" data-act="say" data-t="${esc(pr.audio)}">🔊 Play again</button>`:''}${pr.em?`<div style="font-size:44px;line-height:1">${pr.em}</div>`:''}
     ${pr.big?`<div class="big ${pr.txt?'txt':''}" dir="auto">${esc(pr.big)}</div>`:''}${pr.sent?`<div class="sent">${esc(pr.sent)}</div>`:''}${pr.sm?`<div class="sm">${esc(pr.sm)}</div>`:''}</section>
   <div class="opts ${two?'two':''}">${q.opts.map((o,i)=>`<button class="opt ${done?(i===q.a?'right':i===QZ.ans?'wrong':''):''}" data-act="pick" data-i="${i}" ${done?'disabled':''}><span class="k">${'ABCDEF'[i]}</span><span class="tx ${o.hz?'hz':''}" dir="auto">${esc(o.t)}</span></button>`).join('')}</div>
-  ${done?`<div class="fb ${good?'ok':'no'}" role="status"><span class="h">${good?'✓':'✗'}</span><div class="m">${q.full?`<b>${esc(q.full.p)}</b>${esc(q.full.e)}`:`<b>${esc(v.h)}</b>${esc(v.e)}${v.pl?`, plural ${esc(v.pl)}`:''}`}</div>${say(q.full?q.full.p:v.h)}</div>
+  ${done?`<div class="fb ${good?'ok':'no'}" role="status"><span class="h">${good?'✓':'✗'}</span><div class="m">${q.full?`<b>${esc(q.full.p)}</b>${esc(q.full.e)}${q.full.x?`<br><span class="small">${esc(q.full.x)}</span>`:''}`:`<b>${esc(v.h)}</b>${esc(v.e)}${v.pl?`, plural ${esc(v.pl)}`:''}`}</div>${say(q.full?q.full.a||sayable(q.full.p):v.h)}</div>
     <button class="btn primary block" data-act="qnext">${QZ.i+1>=QZ.qs.length?'See results':'Next'}</button>`:''}`);
   if(pr.audio&&!done&&QZ.spoken!==QZ.i){QZ.spoken=QZ.i;speak(pr.audio)}}
-function pickOpt(i){if(!QZ||QZ.ans!==null)return;const q=QZ.qs[QZ.i];QZ.ans=i;const ok=i===q.a;if(ok)QZ.ok++;else if(!QZ.missed.includes(q.id))QZ.missed.push(q.id);
-  const l=L();l.qn++;if(ok)l.qok++;grade(q.id,ok,true,true);vQz();if(S.set.autoSpeak)speak(q.full?q.full.p:BYID[q.id].h)}
-function vQres(){const z=QZ;if(!z)return go('quiz');const n=z.qs.length,ids=z.missed;
+function pickOpt(i){if(!QZ||QZ.ans!==null)return;const q=QZ.qs[QZ.i];QZ.ans=i;const ok=i===q.a,own=q.type==='gram'||q.type==='verb';if(ok)QZ.ok++;else if(own)QZ.missed.push(q.full);else if(!QZ.missed.includes(q.id))QZ.missed.push(q.id);
+  const l=L();l.qn++;if(ok)l.qok++;if(own){l.gq=(l.gq||0)+1;if(q.vk)mark(q.vk,ok)}else grade(q.id,ok,true,true);
+  if(QZ.gk&&QZ.i+1===QZ.qs.length){const pc=Math.round(100*QZ.ok/QZ.qs.length);P.gr[QZ.gk]=Math.max(P.gr[QZ.gk]||0,pc)}
+  save();vQz();if(S.set.autoSpeak)speak(q.full?q.full.a||sayable(q.full.p):BYID[q.id].h,true)}
+function vQres(){const z=QZ;if(!z)return go('quiz');const n=z.qs.length,ids=z.missed,texts=z.type==='build'||z.from;
   mount(`${top_('Results')}<section class="card res"><div class="big num">${z.ok}/${n}</div><div class="muted">${Math.round(100*z.ok/n)}% right, ${fmtMin((Date.now()-z.t0)/6e4)}</div></section>
-  ${ids.length?`<section class="sec"><h2>Look at these again</h2><div class="card miss">${z.type==='build'?ids.map(s=>missRow(s.p,s.e)).join(''):ids.map(i=>BYID[i]).filter(Boolean).map(v=>missRow(v.h,v.e)).join('')}</div></section>`:''}
-  <div class="rate">${ids.length&&z.type!=='build'?'<button class="btn primary" data-act="retry">Practise the missed ones</button>':'<button class="btn primary" data-act="again">Go again</button>'}<button class="btn" data-act="tab" data-v="quiz">Other drills</button></div>`)}
+  ${ids.length?`<section class="sec"><h2>Look at these again</h2><div class="card miss">${texts?ids.map(s=>missRow(s.p,s.e,s.a||sayable(s.p))).join(''):ids.map(i=>BYID[i]).filter(Boolean).map(v=>missRow(v.h,v.e)).join('')}</div></section>`:''}
+  <div class="rate">${ids.length&&!texts?'<button class="btn primary" data-act="retry">Practise the missed ones</button>':'<button class="btn primary" data-act="again">Go again</button>'}${z.gk?`<button class="btn" data-act="lesson" data-k="${esc(z.gk)}">Back to the lesson</button>`:z.from?'<button class="btn" data-act="tab" data-v="drill">Change the drill</button>':'<button class="btn" data-act="tab" data-v="quiz">Other drills</button>'}</div>`)}
 
 /* ---------- TYPE ---------- */
-function checkTyped(input,v){const a=norm(input),full=norm(v.h),bare=norm(v.b),fa=flat(input);
+function checkTyped(input,v){if(v.vk)return checkForm(input,v);const a=norm(input),full=norm(v.h),bare=norm(v.b),fa=flat(input);
   let ok=a===full,art=false,acc=false;
   if(!ok&&v.a&&a===bare){ok=!S.set.article;art=true}
   if(!ok&&!art&&(fa===flat(v.h)||v.a&&fa===flat(v.b))){const noArt=v.a&&fa!==flat(v.h);ok=!S.set.accents&&!(noArt&&S.set.article);acc=true;art=noArt}
   return{ok,note:art&&acc?'Watch the article and the accent.':art?'Learn it with its article.':acc?'Watch the accent.':''}}
 function vType(){if(!TY)return go('quiz');
-  if(TY.i>=TY.qs.length){QZ={qs:TY.qs,i:0,ok:TY.ok,missed:TY.missed,type:TY.mode,t0:TY.t0,items:TY.items};TY=null;return go('qres')}
-  const v=TY.qs[TY.i],r=TY.res,hear=TY.mode==='hear';
-  mount(`${head(TY.i,TY.qs.length,TY.ok)}<section class="card q-prompt"><span class="muted small">${hear?'Write what you hear':`Write it in ${esc(PK.name)}${v.a?', with the article if you can':''}`}</span>
-    ${hear?`<button class="play" data-act="say" data-t="${esc(v.h)}">🔊 Play again</button>`:`${v.em?`<div style="font-size:44px;line-height:1">${v.em}</div>`:''}<div class="big txt">${esc(v.e)}</div>`}</section>
+  if(TY.i>=TY.qs.length){QZ={qs:TY.qs,i:0,ok:TY.ok,missed:TY.missed,type:TY.mode,t0:TY.t0,items:TY.items,from:TY.from,set:TY.set};TY=null;return go('qres')}
+  const v=TY.qs[TY.i],r=TY.res,hear=TY.mode==='hear',vb=!!v.vk;
+  mount(`${head(TY.i,TY.qs.length,TY.ok)}<section class="card q-prompt"><span class="muted small">${vb?esc(v.tag):hear?'Write what you hear':`Write it in ${esc(PK.name)}${v.a?', with the article if you can':''}`}</span>
+    ${hear?`<button class="play" data-act="say" data-t="${esc(v.h)}">🔊 Play again</button>`:`${v.em?`<div style="font-size:44px;line-height:1">${v.em}</div>`:''}<div class="big txt">${esc(v.e)}</div>`}${vb?`<div class="vask">${esc(v.who)} <b>＿＿＿</b></div>`:''}</section>
   <input class="field ${r?(r.ok?'right':'wrong'):''}" id="tyin" type="text" lang="${esc(PK.tts)}" dir="auto" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Your answer" ${r?'readonly':''} value="${r?esc(r.val):''}">
-  ${r?`<div class="fb ${r.ok?'ok':'no'}" role="status"><span class="h">${r.ok?'✓':'✗'}</span><div class="m"><b>${esc(v.h)}</b>${esc(v.e)}${r.note?`<br><span class="small">${r.note}</span>`:''}</div>${say(v.h)}</div><button class="btn primary block" data-act="tynext">Next</button>`
+  ${r?`<div class="fb ${r.ok?'ok':'no'}" role="status"><span class="h">${r.ok?'✓':'✗'}</span><div class="m"><b>${esc(v.h)}</b>${vb?`<span class="small">${esc(v.x)}</span>`:esc(v.e)}${r.note?`<br><span class="small">${r.note}</span>`:''}</div>${say(v.a_||v.h)}</div><button class="btn primary block" data-act="tynext">Next</button>`
    :`${PK.accents?`<div class="keys" role="group" aria-label="Accented letters">${[...PK.accents].map(c=>`<button data-act="key" data-c="${c}">${c}</button>`).join('')}</div>`:''}<button class="btn primary block" data-act="tycheck">Check</button><button class="btn block ghost" data-act="tyskip">I don't know</button>`}`);
   if(!r){const i=$('#tyin');i.focus({preventScroll:true});i.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();e.stopPropagation();tyCheck()}});if(hear&&TY.spoken!==TY.i){TY.spoken=TY.i;speak(v.h)}}
   else{const b=$('[data-act=tynext]');if(b)b.focus({preventScroll:true})}}
 function tyCheck(skip){if(!TY||TY.res)return;const v=TY.qs[TY.i],val=skip?'':$('#tyin').value.trim();if(!val&&!skip)return;const c=skip?{ok:false,note:''}:checkTyped(val,v);
-  TY.res={...c,val};if(c.ok)TY.ok++;else TY.missed.push(v.id);const l=L();l.qn++;l.ty++;if(c.ok)l.qok++;grade(v.id,c.ok,true,true);vType();if(S.set.autoSpeak)speak(v.h)}
+  TY.res={...c,val};if(c.ok)TY.ok++;else TY.missed.push(v.vk?{p:v.who+' '+v.h,e:v.e+', '+v.tag,a:v.a_}:v.id);const l=L();l.qn++;if(c.ok)l.qok++;
+  if(v.vk){l.gq=(l.gq||0)+1;mark(v.vk,c.ok);save()}else{l.ty++;grade(v.id,c.ok,true,true)}vType();if(S.set.autoSpeak)speak(v.a_||v.h,true)}
 
 /* ---------- SENTENCE BUILDER ---------- */
 const bare=t=>t.replace(/[.,!?;:]+$/,'');
@@ -320,7 +329,98 @@ function vBuild(){if(!SB)return go('quiz');
   <div class="slot ${r?(r.ok?'right':'wrong'):''}" aria-label="Your sentence">${SB.put.map((t,k)=>`<button class="tile" data-act="unput" data-k="${k}" ${r?'disabled':''}>${esc(t)}</button>`).join('')||'<span class="muted small">Tap the words below in order. The capital letter starts the sentence.</span>'}</div>
   ${r?`<div class="fb ${r.ok?'ok':'no'}" role="status"><span class="h">${r.ok?'✓':'✗'}</span><div class="m"><b>${esc(s.p)}</b>${r.ok?'':'<span class="small">Word order can be flexible, so another order is sometimes fine too.</span>'}</div>${say(s.p)}</div><button class="btn primary block" data-act="sbnext">${SB.i+1>=SB.qs.length?'See results':'Next'}</button>`
    :`<div class="bank">${SB.bank.map((t,k)=>`<button class="tile" data-act="put" data-k="${k}">${esc(t)}</button>`).join('')}</div><div class="row"><button class="btn sp" data-act="sbclear">Clear</button><button class="btn primary sp" data-act="sbcheck" ${SB.bank.length?'disabled':''}>Check</button></div>`}`)}
-function sbCheck(){if(SB.res||SB.bank.length)return;const s=SB.qs[SB.i],ok=SB.put.join(' ')===SB.t.join(' ');SB.res={ok};if(ok)SB.ok++;else SB.missed.push(s);const l=L();l.sb++;l.qn++;if(ok)l.qok++;save();vBuild();if(S.set.autoSpeak)speak(s.p)}
+function sbCheck(){if(SB.res||SB.bank.length)return;const s=SB.qs[SB.i],ok=SB.put.join(' ')===SB.t.join(' ');SB.res={ok};if(ok)SB.ok++;else SB.missed.push(s);const l=L();l.sb++;l.qn++;if(ok)l.qok++;save();vBuild();if(S.set.autoSpeak)speak(s.p,true)}
+
+/* ---------- GRAMMAR: lessons ---------- */
+const sayable=t=>String(t).replace(/\s*\([^)]*\)/g,'').trim();
+function vGrammar(){const G=PK.grammar,secs=[...new Set(G.map(g=>g.s))],done=G.filter(g=>P.gr[g.k]>=75).length;
+  mount(`${top_('Grammar')}${PK.verbs.length?`<section class="card hero"><div><div class="big" style="font-size:24px">Verbs and tenses</div><p class="muted" style="margin-top:4px">${PK.verbs.length} key verbs in ${PK.verbInfo.tenses.length} tenses, and a table for almost any other verb.</p></div>
+    <div class="rate"><button class="btn primary" data-act="tab" data-v="drill">Practise verbs</button><button class="btn" data-act="tab" data-v="verbs">Verb tables</button></div></section>`:''}
+  <p class="muted">${done} of ${G.length} lessons passed. Read a lesson, then do its exercises. 75% right is a pass.</p>
+  ${secs.map(x=>`<section class="sec"><h2>${esc(x)}</h2><div class="tgrid">${G.filter(g=>g.s===x).map(g=>{const b=P.gr[g.k];return `<button class="lesson" data-act="lesson" data-k="${esc(g.k)}"><div class="lt"><span class="nm">${esc(g.t)}</span><span class="ct num">${b==null?'':(b>=75?'✓ ':'')+b+'%'}</span></div><div class="small muted">${esc(g.d)}</div></button>`}).join('')}</div></section>`).join('')}`)}
+function vLesson(){const G=PK.grammar,i=G.findIndex(g=>g.k===vp.k);if(i<0)return go('grammar');const g=G[i],b=P.gr[g.k],lang=`lang="${esc(PK.tts)}"`;
+  const block=x=>x[0]==='p'?`<div class="pat">${esc(x[1])}</div>`:x[0]==='n'?`<p class="gnote">${esc(x[1])}</p>`:x[0]==='e'?`<div class="gex"><div class="m"><b class="word" ${lang}>${esc(x[1])}</b><br><span class="small muted">${esc(x[2])}</span></div>${say(sayable(x[1]))}</div>`
+    :`<div class="scroll"><table class="gt"><thead><tr>${x[1][0].map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${x[1].slice(1).map(r=>`<tr>${r.map((c,j)=>j?`<td>${esc(c)}</td>`:`<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const step=(j,t)=>`<button class="btn sm" data-act="lesson" data-k="${esc((G[j]||g).k)}" ${G[j]?'':'disabled'}>${t}</button>`;
+  mount(`<div class="top"><button class="btn sm" data-act="tab" data-v="grammar">← Grammar</button><div class="sp"></div><span class="small muted">${i+1} of ${G.length}</span></div>
+  <section class="card les"><h1>${esc(g.t)}</h1><p class="muted">${esc(g.d)}</p>${g.b.map(block).join('')}</section>
+  <div class="${g.q.length&&g.v?'rate':''}">${g.q.length?`<button class="btn primary block" data-act="ex" data-k="${esc(g.k)}">Do the ${g.q.length} exercises</button>`:''}${g.v?`<button class="btn block" data-act="lesson-drill" data-k="${esc(g.k)}">Drill these verb forms</button>`:''}</div>
+  ${b==null?'':`<p class="small muted">Best score so far: ${b}%</p>`}
+  <div class="row">${step(i-1,'← Previous')}<div class="sp"></div>${step(i+1,'Next →')}</div>`)}
+function startEx(k){const g=PK.grammar.find(x=>x.k===k);if(!g)return;
+  const qs=shuffle(g.q).map(q=>{const ans=q.p.substr(q.m[0],q.m[1]),o=shuffle([ans,...q.o]);
+    return{id:'',type:'gram',pr:{sent:q.p.slice(0,q.m[0])+'＿＿＿'+q.p.slice(q.m[0]+q.m[1]),sm:q.e,tag:g.t},opts:o.map(t=>({t,hz:1})),a:o.indexOf(ans),full:{p:q.p,e:q.e}}});
+  QZ={qs,i:0,ok:0,missed:[],ans:null,type:'gram',t0:Date.now(),from:'grammar',gk:k,spoken:-1};go('qz')}
+
+/* ---------- GRAMMAR: verbs ---------- */
+const VI=()=>PK.verbInfo,first=f=>f.split('|')[0],spoken=f=>first(f).replace(/\/\w+/g,''),people=k=>k==='imp'?VI().impPersons:VI().persons,tense=k=>VI().tenses.find(t=>t.k===k);
+const coreVerb=v=>PK.verbs.find(x=>x.v===v);
+/* one verb out of the look-up file; must give the same forms as conjugate() in build.py */
+function conjugate(line){const c=line.split('\t'),[v,aux,ger,pp,pre]=c,cells=c.slice(5).map(x=>x.split(',').map(y=>y.split('|').map(z=>z==='-'?'':pre+z).join('|'))),info=VI(),f={};
+  ['pres','impf','fut','cond','subj','past','imp'].forEach((k,i)=>f[k]=cells[i]);if(!f.imp.every(Boolean))delete f.imp;
+  const A=coreVerb(info.aux[aux[0]]).f,pr=coreVerb(info.progressive).f.pres,re=f.pres[0].startsWith(info.reflexive[0]+' ')?info.reflexive.map(x=>x+' '):Array(6).fill('');
+  const part=i=>aux[0]==='a'?pp:i<3?pp+'/a':pp.slice(0,-1)+'i/e',mk=g=>re.map((x,i)=>x+g(i));
+  f.prog=mk(i=>pr[i]+' '+ger);f.perf=mk(i=>A.pres[i]+' '+part(i));f.plup=mk(i=>A.impf[i]+' '+part(i));return{v,e:'',g:'',a:aux,ger,pp,f}}
+let LV=null;
+async function anyVerb(v){const c=coreVerb(v);if(c)return c;if(!LV){const code=PK.code;try{if(!window.LVERBS||!window.LVERBS[code])await loadScript('packs/'+code+'-verbs.js')}catch(e){return null}if(PK.code!==code)return null;LV=new Map(window.LVERBS[code].split('\n').map(l=>[l.slice(0,l.indexOf('\t')),l]))}
+  return LV.has(v)?conjugate(LV.get(v)):null}
+let VQ='';
+function vVerbs(){if(!PK.verbs.length)return go('grammar');
+  mount(`<div class="top"><button class="btn sm" data-act="tab" data-v="grammar">← Grammar</button><div class="sp"></div></div><h1>Verb tables</h1>
+  <section class="card"><input id="vq" type="search" value="${esc(VQ)}" placeholder="Any verb or form, or English" aria-label="Find a verb" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%;font-size:18px;padding:12px"></section><div id="vres" class="hc" aria-live="polite"></div>`);verbShow()}
+async function verbShow(){const box=()=>$('#vres'),q=VQ.trim();
+  const row=(v,e,x)=>`<button class="lesson" data-act="verb" data-v="${esc(v)}"><div class="lt"><span class="nm word">${esc(v)}</span>${x||''}</div><div class="small muted">${esc(e)}</div></button>`;
+  if(!q){box().innerHTML=Object.entries(VI().groups).map(([k,n])=>`<section class="sec"><h2>${esc(n)}</h2><div class="vgrid">${PK.verbs.filter(v=>v.g===k).map(v=>row(v.v,v.e)).join('')}</div></section>`).join('');return}
+  if(!DIC)box().innerHTML='<p class="muted small">Opening the verb list…</p>';await loadDict();await anyVerb('-');if(view!=='verbs'||VQ.trim()!==q||!box())return;
+  const fl=flat(q),out=[],add=(v,e)=>{if(!out.some(o=>o[0]===v)&&(coreVerb(v)||LV&&LV.has(v)))out.push([v,e])};
+  const gl=v=>{const c=coreVerb(v);if(c)return c.e;const e=DIC&&(DIC.m.get(flat(v))||[]).find(x=>x.pos==='verb');return e?short(e.e):''};
+  PK.verbs.forEach(v=>{if(flat(v.v)===fl||Object.values(v.f).some(a=>a.some(f=>f.split('|').some(x=>flat(x)===fl||flat(spoken(x))===fl))))add(v.v,v.e)});
+  if(DIC)dictSearch(q,30).filter(e=>e.pos==='verb').forEach(e=>add(e.h,gl(e.h)));
+  PK.verbs.filter(v=>v.v.startsWith(fl)).forEach(v=>add(v.v,v.e));
+  box().innerHTML=out.length?`<div class="vgrid">${out.slice(0,16).map(o=>row(o[0],o[1])).join('')}</div>`:'<p class="muted">No verb found. Try the form ending in -are, -ere or -ire.</p>'}
+async function vVerb(){const v=vp.v;let x=coreVerb(v);const back=`<div class="top"><button class="btn sm" data-act="verb-back">← Back</button><div class="sp"></div></div>`;
+  if(!x){mount(back+'<p class="muted">Opening the verb table…</p>');x=await anyVerb(v);await loadDict();if(view!=='verb'||vp.v!==v)return;if(!x)return mount(back+`<section class="card"><b>No table for "${esc(v)}"</b><p class="small muted">It may be very rare, or the file did not load. Check the connection and try again.</p></section>`)}
+  const en=x.e||(()=>{const e=DIC&&(DIC.m.get(flat(v))||[]).find(y=>y.pos==='verb');return e?short(e.e):''})(),au=VI().aux;
+  mount(`${back}<section class="card"><div class="row"><div class="sp" style="min-width:0"><h1 class="word">${esc(x.v)}</h1><p class="muted">${esc(en)}</p></div>${say(x.v)}</div>
+   <p class="small" style="margin-top:10px">Past participle: <b>${esc(x.pp)}</b>. Gerund: <b>${esc(x.ger)}</b>. Past tenses with <b>${[...x.a].map(a=>esc(au[a])).join('</b> or <b>')}</b>.</p></section>
+   ${coreVerb(v)?`<button class="btn primary block" data-act="verb-drill" data-v="${esc(v)}">Drill this verb</button>`:''}
+   <div class="tts">${VI().tenses.filter(t=>x.f[t.k]).map(t=>`<section class="card"><h2 style="font-size:17px">${esc(t.n)}</h2><p class="small muted">${esc(t.u)}</p><div class="vt">${x.f[t.k].map((f,i)=>`<button data-act="say" data-t="${esc(spoken(f))}" aria-label="Play ${esc(spoken(f))}"><span class="small muted">${esc(people(t.k)[i][0])}</span><b class="word">${esc(f.split('|').join(' or '))}</b></button>`).join('')}</div></section>`).join('')}</div>`)}
+/* drills */
+const mark=(k,ok)=>{const m=P.vb[k]||(P.vb[k]=[0,0]);m[ok?0:1]++};
+function combos(set){const ts=set.t.length?set.t:['pres'],out=[];
+  PK.verbs.filter(v=>!set.g.length||set.g.includes(v.g)||set.g.includes(v.v)).forEach(v=>ts.forEach(t=>{if(v.f[t])v.f[t].forEach((f,i)=>{if(t==='imp'||!v.only||v.only.includes(i))out.push({v,t,i,f,k:v.v+'|'+t+'|'+i})})}));return out}
+function vDrill(){if(!PK.verbs.length)return go('grammar');const d=P.vd,n=combos(d).length,info=VI();
+  const tot=Object.values(P.vb).reduce((a,x)=>[a[0]+x[0],a[1]+x[1]],[0,0]);
+  mount(`<div class="top"><button class="btn sm" data-act="tab" data-v="grammar">← Grammar</button><div class="sp"></div></div><h1>Practise verbs</h1>
+  <section class="sec"><h2>Tenses</h2><div class="chips">${info.tenses.map(t=>`<button class="chip" aria-pressed="${d.t.includes(t.k)}" data-act="vd-t" data-k="${t.k}">${esc(t.n)}</button>`).join('')}</div>
+   <p class="small muted">${d.t.map(tense).filter(Boolean).map(t=>esc(t.n+': '+t.en)).join('<br>')}</p></section>
+  <section class="sec"><h2>Verbs</h2><div class="chips"><button class="chip" aria-pressed="${!d.g.length}" data-act="vd-g" data-k="">All</button>${Object.entries(info.groups).map(([k,t])=>`<button class="chip" aria-pressed="${d.g.includes(k)}" data-act="vd-g" data-k="${k}">${esc(t)}</button>`).join('')}</div></section>
+  <section class="sec"><h2>How</h2><div class="seg" role="group" aria-label="How to answer">${[['pick','Choose the form'],['type','Type it'],['name','Name the tense']].map(m=>`<button aria-pressed="${d.m===m[0]}" data-act="vd-m" data-k="${m[0]}">${m[1]}</button>`).join('')}</div></section>
+  <button class="btn primary block" data-act="vd-go" ${n?'':'disabled'}>Start ${Math.min(n,S.set.len)} questions</button>
+  <p class="small muted">${tot[0]+tot[1]?`${tot[0]} of ${tot[0]+tot[1]} verb answers right so far. `:''}Forms you get wrong come back more often.</p>`)}
+function startDrill(set){set=set||P.vd;const all=combos(set);if(!all.length){toast('No verbs for that choice');return}
+  const w=c=>{const m=P.vb[c.k];return(m?clamp(m[0]-m[1]*2,-3,4):0)+Math.random()*4};
+  const list=all.map(c=>[w(c),c]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,S.set.len*(set.m==='name'?4:1)),row=c=>c.v.f[c.t].map(first).join(', ');
+  if(set.m==='type'){TY={mode:'verb',from:'grammar',set,i:0,ok:0,missed:[],res:null,t0:Date.now(),qs:shuffle(list).map(c=>({id:'',vk:c.k,h:first(c.f),b:first(c.f),a:'',e:c.v.v+': '+c.v.e,tag:tense(c.t).n,who:people(c.t)[c.i][0]+(c.t==='imp'?' ('+people('imp')[c.i][1]+')':''),x:row(c),a_:spoken(c.f),c}))};return go('type')}
+  const qs=[];for(const c of shuffle(list)){if(qs.length>=S.set.len)break;const V_=c.v,f=first(c.f),who=people(c.t)[c.i];
+    if(set.m==='name'){const other=Object.keys(V_.f).filter(t=>t!==c.t);if(other.some(t=>V_.f[t].some(x=>first(x)===f)))continue;
+      const o=shuffle([c.t,...shuffle(other).slice(0,3)]);qs.push({id:'',type:'verb',vk:c.k,pr:{big:f,sm:V_.v+': '+V_.e,tag:'Which tense is this?'},opts:o.map(t=>({t:tense(t).n})),a:o.indexOf(c.t),full:{p:f,e:who[0]+', '+tense(c.t).n,x:tense(c.t).u,a:spoken(f)}});continue}
+    const same=shuffle(V_.f[c.t].map(first)),cross=shuffle(Object.keys(V_.f).filter(t=>t!==c.t&&t!=='imp'&&c.t!=='imp').map(t=>first(V_.f[t][c.i])));
+    /* the classic mistake: the wrong helper verb */
+    const aux=['perf','plup'].includes(c.t)&&!['potere','volere','dovere','sapere','vivere','correre','finire','prendere'].includes(V_.v)?wrongAux(V_,c):'';
+    const o=[f];[aux,same[0],cross[0],same[1],cross[1],same[2],same[3],same[4],same[5],cross[2]].forEach(x=>{if(x&&o.length<4&&!o.includes(x))o.push(x)});if(o.length<3)continue;
+    const sh=shuffle(o);qs.push({id:'',type:'verb',vk:c.k,pr:{big:V_.v,sm:V_.e,sent:who[0]+' ＿＿＿',tag:tense(c.t).n+(c.t==='imp'?', '+who[1]:'')},opts:sh.map(t=>({t,hz:1})),a:sh.indexOf(f),full:{p:(c.t==='imp'?'':who[0]+' ')+f,e:tense(c.t).n+' of '+V_.v,x:row(c),a:spoken(f)}})}
+  if(!qs.length){toast('Those forms look the same in several tenses. Pick another tense.');return}
+  QZ={qs,i:0,ok:0,missed:[],ans:null,type:'verb',t0:Date.now(),from:'grammar',set,spoken:-1};go('qz')}
+function wrongAux(v,c){const i=c.i,k=c.t==='perf'?'pres':'impf',au=VI().aux,e=v.a==='e',o=coreVerb(au[e?'a':'e']).f[k][i],re=/^(mi|ti|si|ci|vi) /.exec(first(c.f));return(re?re[0]:'')+o+' '+(e?v.pp:i<3?v.pp+'/a':v.pp.slice(0,-1)+'i/e')}
+/* "andato/a" accepts andato or andata; a pronoun in front is fine; a missing accent is fine unless it makes another form */
+function checkForm(input,q){const who=q.c.t==='imp'?[]:people(q.c.t)[q.c.i][0].split(', ');let a=norm(input);for(const p of who)if(a.startsWith(p+' '))a=a.slice(p.length+1);
+  const open=f=>f.split('|').flatMap(x=>{const m=/^(.*)(\w)\/(\w)$/.exec(x);return m?[m[1]+m[2],m[1]+m[3],x]:[x]}).map(norm),good=open(q.c.f);
+  if(good.includes(a))return{ok:true,note:''};
+  const others=Object.values(q.c.v.f).flat().flatMap(open);
+  if(!others.includes(a)&&good.some(g=>flat(g)===flat(a)))return{ok:!S.set.accents,note:'Watch the accent.'};
+  const t=VI().tenses.find(t=>q.c.v.f[t.k]&&q.c.v.f[t.k].some(f=>open(f).includes(a)));
+  return{ok:false,note:t&&t.k!==q.c.t?`You wrote the ${t.n.toLowerCase()}.`:t?'Right tense, but for a different person.':''}}
 
 /* ---------- dictionary, loaded the first time it is needed ---------- */
 let DIC=null,DICP=null;
@@ -353,7 +453,7 @@ async function dictShow(){const q=DQ.q.trim(),box=()=>$('#dres');if(!q){box().in
   if(!d){box().innerHTML='<p class="small" style="color:var(--bad)">The dictionary file did not load. Check the connection and try again.</p>';return}
   DQ.r=dictSearch(q,14);box().innerHTML=DQ.r.length?`<div class="dres">${DQ.r.map((e,i)=>{const h=BYID[idOf(e.h)];
     return `<div class="card"><div class="row" style="align-items:flex-start"><div class="sp" style="min-width:0"><div class="word" style="font-size:22px">${esc(e.h)}${e.g?` <span class="mini">(${e.g})</span>`:''}</div><div class="small muted">${esc(e.pos)}${e.pl?', plural '+esc(e.pl):''}${e.why?'. '+esc(e.why):''}</div><div style="margin-top:4px">${esc(e.e)}</div></div>${say(e.h)}</div>
-    <div style="margin-top:10px">${h?`<span class="tag">In ${esc(lname(h.l))}</span>`:`<button class="btn sm" data-act="dict-add" data-i="${i}">+ Add</button>`}</div></div>`}).join('')}</div>`:'<p class="muted">No match. You can still add it under My words.</p>'}
+    <div style="margin-top:10px">${h?`<span class="tag">In ${esc(lname(h.l))}</span>`:`<button class="btn sm" data-act="dict-add" data-i="${i}">+ Add</button>`}${e.pos==='verb'&&PK.verbs.length?` <button class="btn sm" data-act="verb" data-v="${esc(e.h)}">Conjugate</button>`:''}</div></div>`}).join('')}</div>`:'<p class="muted">No match. You can still add it under My words.</p>'}
 
 /* ---------- MY WORDS ---------- */
 const NEW='\u0001new';
@@ -420,7 +520,6 @@ function impHTML(){const a=AD.imp;if(!a)return'';const ok=a.filter(x=>x.e&&!x.ha
    (ok.length?`${ok.map(x=>`<label class="toggle"><span><b class="word">${esc(x.h)}</b>${x.l?` <span class="tag">${esc(x.l)}</span>`:''}<br><span class="small muted">${esc(x.e)}</span></span><input type="checkbox" class="impc" data-i="${a.indexOf(x)}" checked style="width:22px;height:22px;flex:none"></label>`).join('')}<div class="f"><label for="i-l">Words without a heading go to</label>${listSelect('i-l')}</div><button class="btn primary block" style="margin-top:10px" data-act="imp-add">Add the ticked words</button>`:'')}
 
 /* ---------- sheets and settings ---------- */
-function openGrammar(){sheet(`<h2>${esc(PK.name)} grammar basics</h2>${PK.grammar.map(g=>`<div class="gr"><h3>${esc(g.t)}</h3><div class="pat">${g.p.split(' · ').map(esc).join('<br>')}</div>${g.e.map(x=>`<div class="eg"><b>${esc(x[0])}</b> ${esc(x[1])}</div>`).join('')}${g.n?`<div class="small">${esc(g.n)}</div>`:''}</div>`).join('')}<button class="btn block" data-act="closesheet">Close</button>`)}
 const SPOKEN=[['Arabic','ar-SA'],['Chinese','zh-CN'],['Dutch','nl-NL'],['English','en-GB'],['French','fr-FR'],['German','de-DE'],['Greek','el-GR'],['Hindi','hi-IN'],['Japanese','ja-JP'],['Korean','ko-KR'],['Marathi','mr-IN'],['Polish','pl-PL'],['Portuguese','pt-PT'],['Portuguese (Brazil)','pt-BR'],['Russian','ru-RU'],['Spanish','es-ES'],['Spanish (Latin America)','es-MX'],['Swedish','sv-SE'],['Turkish','tr-TR'],['Other','']];
 function openLangs(){const all=window.PACKLIST.map(p=>({...p,n:p.words})).concat(S.langs.map(l=>({...l,own:1,n:((S.L[l.code]||{}).custom||[]).length})));
   sheet(`<h2>Languages</h2><div class="paper">${all.map(l=>`<div class="row"><button class="paper-row" data-act="setlang" data-c="${esc(l.code)}" ${l.code===S.cur?'aria-current="true" style="border-color:var(--accent)"':''}><span style="font-size:24px">${l.flag||''}</span><span class="t"><b>${esc(l.name)}</b><small>${l.own?plural(l.n,'word')+' of your own':l.n+' built-in words'}</small></span>${l.code===S.cur?'<span class="tag">Now</span>':''}</button>${l.own?`<button class="btn sm bad" data-act="dellang" data-c="${esc(l.code)}" aria-label="Delete ${esc(l.name)}">✕</button>`:''}</div>`).join('')}</div>
@@ -462,17 +561,21 @@ const A={
     const code='my-'+Date.now().toString(36);S.langs.push({code,name:nm,tts:s.value});S.L[code]=newLang();S.cur=code;saveNow();DQ={q:'',r:[]};boot()},
   dellang(d,b){const l=S.langs.find(x=>x.code===d.c);twice(b,'dl'+d.c,'Delete '+l.name+' and its words?',()=>{S.langs=S.langs.filter(x=>x.code!==d.c);delete S.L[d.c];const was=S.cur===d.c;if(was)S.cur=window.PACKLIST[0].code;saveNow();if(was)boot().then(openLangs);else openLangs()})},
   goal(){openGoal()},'goal-save'(){const g=P.goal;g.per=+$('#g-p').value;g.label=$('#g-l').value.trim();g.date=$('#g-d').value;if(!g.per&&!g.date){g.per=10;toast('No date set, so 10 words a day')}L().target=0;saveNow();closeSheet();keep(render)},
-  grammar(){openGrammar()},closesheet(){closeSheet()},
+  closesheet(){closeSheet()},
   settings(){prev=[view,vp];go('me')},back(){go(prev[0],prev[1])},
   today(){const m=dueNow(V).length||unseen(V).length&&target()>L().new?'today':'cram';startStudy(m,V)},weak(){startStudy('weak',V)},study(d){startStudy(d.m)},
   flip(){if(ST&&!ST.flip){ST.flip=true;vStudy()}},rate(d){rate(d.ok==='1')},intro(){introNext()},
   quizseen(){startQuiz('mix',V.filter(v=>seen(v.id)).sort((a,b)=>P.cards[b.id].last-P.cards[a.id].last).slice(0,20))},
   scope(d){const k=d.k,i=P.scope.indexOf(k);if(!k)P.scope=[];else if(i>=0)P.scope.splice(i,1);else P.scope.push(k);save();keep(render)},
   dir(d){S.set.dir=d.d;save();keep(render)},len(d){S.set.len=+d.n;save();keep(render)},weakonly(){S.set.weak=!S.set.weak;save();keep(render)},learnedonly(){if(S.set.weak)S.set.weak=false,S.set.learned=true;else S.set.learned=!S.set.learned;save();keep(render)},
-  topic(d){go('topic',{k:d.k})},read(d){P.read[d.k]=!P.read[d.k];save();keep(render)},
+  topic(d){go('topic',{k:d.k})},lesson(d){QZ=null;go('lesson',{k:d.k})},ex(d){startEx(d.k)},
+  'lesson-drill'(d){const g=PK.grammar.find(x=>x.k===d.k);startDrill({t:[g.v[0]],g:g.v[1],m:P.vd.m==='type'?'type':'pick'})},
+  verb(d){const from=[view,vp];go('verb',{v:d.v,from})},'verb-back'(){const f=vp.from||['verbs',{}];go(f[0],f[1])},'verb-drill'(d){startDrill({t:Object.keys(coreVerb(d.v).f),g:[d.v],m:P.vd.m==='type'?'type':'pick'})},
+  'vd-t'(d){const a=P.vd.t,i=a.indexOf(d.k);if(i<0)a.push(d.k);else if(a.length>1)a.splice(i,1);else toast('Keep at least one tense');save();keep(render)},
+  'vd-g'(d){const a=P.vd.g,i=a.indexOf(d.k);if(!d.k)P.vd.g=[];else if(i<0)a.push(d.k);else a.splice(i,1);save();keep(render)},'vd-m'(d){P.vd.m=d.k;save();keep(render)},'vd-go'(){startDrill()},read(d){P.read[d.k]=!P.read[d.k];save();keep(render)},
   'topic-cards'(d){const a=inList(d.k);startStudy(unseen(a).length?'new':dueNow(a).length?'due':'cram',a)},'topic-quiz'(d){startQuiz('mix',inList(d.k))},addto(d){AD={edit:null,imp:null,note:''};go('add',{k:d.k})},
   qstart(d){startQuiz(d.t)},pick(d){pickOpt(+d.i)},qnext(){QZ.i++;QZ.ans=null;vQz();window.scrollTo(0,0)},
-  retry(){const a=QZ.missed.map(i=>BYID[i]).filter(Boolean);startQuiz(QZ.type==='type'||QZ.type==='hear'?QZ.type:'mix',a)},again(){startQuiz(QZ.type,QZ.items)},
+  retry(){const a=QZ.missed.map(i=>BYID[i]).filter(Boolean);startQuiz(QZ.type==='type'||QZ.type==='hear'?QZ.type:'mix',a)},again(){if(QZ.gk)startEx(QZ.gk);else if(QZ.from)startDrill(QZ.set);else startQuiz(QZ.type,QZ.items)},
   tycheck(){tyCheck()},tyskip(){tyCheck(true)},tynext(){TY.i++;TY.res=null;vType()},
   key(d){const i=$('#tyin'),a=i.selectionStart,b=i.selectionEnd;i.value=i.value.slice(0,a)+d.c+i.value.slice(b);i.focus();i.setSelectionRange(a+1,a+1)},
   put(d){if(!SB.res){SB.put.push(SB.bank.splice(+d.k,1)[0]);vBuild()}},unput(d){if(!SB.res){SB.bank.push(SB.put.splice(+d.k,1)[0]);vBuild()}},sbclear(){SB.bank=SB.bank.concat(SB.put);SB.put=[];vBuild()},sbcheck(){sbCheck()},sbnext(){SB.i++;sbLoad();vBuild()},
@@ -490,7 +593,7 @@ const A={
   reset(d,b){twice(b,'reset','Erase progress? Your own words stay.',()=>{const c=P.custom;S.L[S.cur]={...newLang(),custom:c};saveNow();buildWords();go('home');toast('Progress cleared')})}
 };
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t||t.disabled)return;if(t.classList.contains('scrim')&&e.target!==t)return;const f=A[t.dataset.act];if(f)f(t.dataset,t)});
-document.addEventListener('input',e=>{if(e.target.id==='dq'){DQ.q=e.target.value;dictShow()}});
+document.addEventListener('input',e=>{if(e.target.id==='dq'){DQ.q=e.target.value;dictShow()}if(e.target.id==='vq'){VQ=e.target.value;verbShow()}});
 document.addEventListener('change',e=>{const s=e.target;if(!s.dataset||!s.dataset.list||s.value!==NEW)return;
   const i=document.createElement('input');i.maxLength=40;i.placeholder='Name of the new list';i.setAttribute('aria-label','Name of the new list');s.after(i);s.hidden=true;i.focus();
   let fin=false;const ok=()=>{if(fin)return;fin=true;const v=i.value.trim();i.remove();s.hidden=false;if(v){const ex=[...s.options].find(o=>o.text.toLowerCase()===v.toLowerCase());if(ex)s.value=ex.value;else{s.options[0].before(new Option(v,v));s.value=v}}else s.selectedIndex=0};
@@ -500,7 +603,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#layer').innerHT
   if(view==='study'&&ST&&ST.q.length){const c=ST.q[0];
     if(go_&&!onBtn){e.preventDefault();if(c.intro)introNext();else if(!ST.flip)A.flip()}else if(ST.flip&&(e.key==='ArrowLeft'||e.key==='1'))rate(false);else if(ST.flip&&(e.key==='ArrowRight'||e.key==='2'))rate(true);else if(e.key.toLowerCase()==='p'&&(ST.flip||c.intro||c.dir!=='recall'))speak(BYID[c.id].h)}
   else if(view==='qz'&&QZ&&QZ.qs[QZ.i]){const n=+e.key;if(QZ.ans===null&&n>=1&&n<=QZ.qs[QZ.i].opts.length)pickOpt(n-1);else if(go_&&QZ.ans!==null&&!onBtn){e.preventDefault();A.qnext()}}});
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!window.SINGLE)navigator.serviceWorker.register('sw.js').catch(()=>{});
-window.__fnv=fnv;
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!window.PREVIEW)navigator.serviceWorker.register('sw.js').catch(()=>{});
+window.__fnv=fnv;window.__conj=(v)=>{const x=coreVerb(v);return x&&x.f};window.__look=async v=>{const x=await anyVerb(v);return x&&x.f};
 boot();
 })();

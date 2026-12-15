@@ -20,7 +20,7 @@ Progress is saved on each device. Settings, Copy backup moves it between devices
 
 ## Other languages
 
-[`Language_Practice/`](Language_Practice/README.md) is the same idea for other languages, starting with Italian: 444 basic words with audio, cards, quizzes, a dictionary and your own words. Web: https://kamil-nadaf.github.io/HSK_Chinese/languages/
+[`Language_Practice/`](Language_Practice/README.md) is the same idea for other languages, starting with Italian: 444 basic words with audio, cards, quizzes, grammar lessons, verb tables for every tense, a dictionary and your own words. Web: https://kamil-nadaf.github.io/HSK_Chinese/languages/
 
 ## More
 

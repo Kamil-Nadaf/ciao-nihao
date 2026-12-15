@@ -1,0 +1,58 @@
+# group|verb|meaning|auxiliary|flags
+# groups: are, ere, ire (regular), isc (-ire with -isc-), irr (irregular), refl (reflexive)
+# auxiliary in the passato prossimo: a = avere, e = essere
+# flags: ni = no imperative, np = not used with stare + gerundio, 3 = drill only the third person
+irr|essere|to be|e|np
+irr|avere|to have|a|np
+irr|fare|to do, to make|a|
+irr|andare|to go|e|
+irr|stare|to stay, to be (feeling)|e|np
+irr|venire|to come|e|
+irr|potere|can, to be able to|a|np ni
+irr|volere|to want|a|np ni
+irr|dovere|must, to have to|a|np ni
+irr|sapere|to know (a fact, how to)|a|np
+irr|dire|to say|a|
+irr|dare|to give|a|
+irr|bere|to drink|a|
+irr|uscire|to go out|e|
+irr|rimanere|to remain, to stay|e|
+irr|tenere|to hold, to keep|a|
+irr|vedere|to see|a|
+irr|mettere|to put|a|
+irr|prendere|to take|a|
+irr|chiudere|to close|a|
+irr|leggere|to read|a|
+irr|scrivere|to write|a|
+irr|aprire|to open|a|
+irr|conoscere|to know (a person, a place)|a|np
+irr|correre|to run|a|
+irr|vivere|to live|a|
+irr|scegliere|to choose|a|
+irr|piacere|to be pleasing (mi piace = I like)|e|np ni 3
+are|parlare|to speak|a|
+are|mangiare|to eat|a|
+are|lavorare|to work|a|
+are|studiare|to study|a|
+are|comprare|to buy|a|
+are|pagare|to pay|a|
+are|cercare|to look for|a|
+are|giocare|to play (a game)|a|
+are|aspettare|to wait for|a|
+are|trovare|to find|a|
+are|amare|to love|a|np
+are|arrivare|to arrive|e|
+are|tornare|to go back, to return|e|
+ere|credere|to believe|a|np
+ere|vendere|to sell|a|
+ere|ricevere|to receive|a|
+ire|dormire|to sleep|a|
+ire|sentire|to hear, to feel|a|
+ire|partire|to leave, to depart|e|
+isc|capire|to understand|a|
+isc|finire|to finish|a|
+isc|preferire|to prefer|a|np
+isc|pulire|to clean|a|
+refl|chiamarsi|to be called|e|np
+refl|svegliarsi|to wake up|e|
+refl|lavarsi|to wash oneself|e|
