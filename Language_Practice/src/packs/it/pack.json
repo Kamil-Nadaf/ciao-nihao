@@ -1,0 +1,27 @@
+{
+ "code": "it",
+ "name": "Italian",
+ "native": "Italiano",
+ "flag": "🇮🇹",
+ "hello": "Ciao",
+ "tts": "it-IT",
+ "gtts": "it",
+ "accents": "àèéìòù",
+ "articles": [
+  "il",
+  "lo",
+  "la",
+  "l'",
+  "i",
+  "gli",
+  "le"
+ ],
+ "articleQuiz": [
+  "il",
+  "lo",
+  "la",
+  "l'"
+ ],
+ "credit": "Dictionary: Wiktionary via kaikki.org (CC BY-SA 4.0). Word frequency: hermitdave/FrequencyWords (CC BY-SA 4.0).",
+ "test": "Ciao! Benvenuto, cominciamo a studiare."
+}

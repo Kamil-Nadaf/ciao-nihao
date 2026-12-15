@@ -1,0 +1,464 @@
+# Greetings and courtesy
+ciao||hi, bye (informal)|👋
+buongiorno||good morning, good day|🌅
+buonasera||good evening|🌆
+buonanotte||good night|🌙
+arrivederci||goodbye (formal)|
+a presto||see you soon|
+a domani||see you tomorrow|
+salve||hello (neutral, safe with anyone)|
+per favore||please|🙏
+grazie||thank you|
+prego||you're welcome|
+scusa||sorry, excuse me (informal)|
+mi scusi||excuse me (formal)|
+mi dispiace||I'm sorry|😔
+permesso||may I come in? may I get past?|
+benvenuto||welcome|
+piacere||nice to meet you|🤝
+come stai?||how are you? (informal)|
+come sta?||how are you? (formal)|
+come ti chiami?||what's your name? (informal)|
+mi chiamo||my name is|
+# First words
+sì||yes|✅
+no||no|❌
+forse||maybe|🤔
+va bene||OK, all right|👌
+certo||of course|
+io||I|
+tu||you (informal, one person)|
+lui||he|
+lei||she; you (formal)|
+noi||we|
+voi||you (several people)|
+loro||they|
+chi||who|
+che cosa||what|
+dove||where|
+quando||when|
+perché||why, because|
+come||how|
+quanto||how much|
+quale||which|
+e||and|
+o||or|
+ma||but|
+non capisco||I don't understand|
+non lo so||I don't know|🤷
+# Numbers
+zero||zero|0️⃣
+uno||one|1️⃣
+due||two|2️⃣
+tre||three|3️⃣
+quattro||four|4️⃣
+cinque||five|5️⃣
+sei||six|6️⃣
+sette||seven|7️⃣
+otto||eight|8️⃣
+nove||nine|9️⃣
+dieci||ten|🔟
+undici||eleven|
+dodici||twelve|
+tredici||thirteen|
+quattordici||fourteen|
+quindici||fifteen|
+sedici||sixteen|
+diciassette||seventeen|
+diciotto||eighteen|
+diciannove||nineteen|
+venti||twenty|
+trenta||thirty|
+quaranta||forty|
+cinquanta||fifty|
+sessanta||sixty|
+settanta||seventy|
+ottanta||eighty|
+novanta||ninety|
+cento||one hundred|💯
+mille||one thousand|
+# Days and time
+il lunedì|i lunedì|Monday|
+il martedì|i martedì|Tuesday|
+il mercoledì|i mercoledì|Wednesday|
+il giovedì|i giovedì|Thursday|
+il venerdì|i venerdì|Friday|
+il sabato|i sabati|Saturday|
+la domenica|le domeniche|Sunday|
+oggi||today|📅
+domani||tomorrow|
+ieri||yesterday|
+adesso||now|
+dopo||after, later|
+prima||before, earlier|
+la mattina|le mattine|morning|
+il pomeriggio|i pomeriggi|afternoon|
+la sera|le sere|evening|
+la notte|le notti|night|🌃
+il giorno|i giorni|day|
+la settimana|le settimane|week|
+il mese|i mesi|month|
+l'anno (m)|gli anni|year|
+l'ora (f)|le ore|hour|⏰
+il minuto|i minuti|minute|
+# Months and seasons
+gennaio||January|
+febbraio||February|
+marzo||March|
+aprile||April|
+maggio||May|
+giugno||June|
+luglio||July|
+agosto||August|
+settembre||September|
+ottobre||October|
+novembre||November|
+dicembre||December|
+la stagione|le stagioni|season|
+la primavera|le primavere|spring|🌷
+l'estate (f)|le estati|summer|☀️
+l'autunno (m)|gli autunni|autumn|🍂
+l'inverno (m)|gli inverni|winter|❄️
+il compleanno|i compleanni|birthday|🎂
+la festa|le feste|party, holiday|🎉
+# Family and people
+la famiglia|le famiglie|family|👪
+la madre|le madri|mother|👩
+il padre|i padri|father|👨
+il figlio|i figli|son|
+la figlia|le figlie|daughter|
+il fratello|i fratelli|brother|
+la sorella|le sorelle|sister|
+il nonno|i nonni|grandfather|👴
+la nonna|le nonne|grandmother|👵
+lo zio|gli zii|uncle|
+la zia|le zie|aunt|
+il marito|i mariti|husband|
+la moglie|le mogli|wife|
+l'amico (m)|gli amici|friend (male)|
+l'amica (f)|le amiche|friend (female)|
+l'uomo (m)|gli uomini|man|
+la donna|le donne|woman|
+il ragazzo|i ragazzi|boy, boyfriend|👦
+la ragazza|le ragazze|girl, girlfriend|👧
+il bambino|i bambini|child, little boy|🧒
+la persona|le persone|person|🧑
+la gente||people|👥
+il nome|i nomi|name|
+# Colours
+il colore|i colori|colour|🎨
+rosso||red|🔴
+blu||blue|🔵
+verde||green|🟢
+giallo||yellow|🟡
+nero||black|⚫
+bianco||white|⚪
+arancione||orange (colour)|🟠
+marrone||brown|🟤
+viola||purple|🟣
+rosa||pink|🩷
+grigio||grey|🩶
+azzurro||light blue, sky blue|
+chiaro||light, clear|
+scuro||dark|
+# Food
+il cibo|i cibi|food|🍽️
+il pane|i pani|bread|🍞
+la pasta|le paste|pasta|🍝
+il riso|i risi|rice|🍚
+la pizza|le pizze|pizza|🍕
+il formaggio|i formaggi|cheese|🧀
+la carne|le carni|meat|🥩
+il pollo|i polli|chicken|🍗
+il pesce|i pesci|fish|🐟
+il prosciutto|i prosciutti|ham|
+l'uovo (m)|le uova|egg|🥚
+la verdura|le verdure|vegetables|🥦
+l'insalata (f)|le insalate|salad|🥗
+il pomodoro|i pomodori|tomato|🍅
+la patata|le patate|potato|🥔
+la cipolla|le cipolle|onion|🧅
+l'aglio (m)|gli agli|garlic|🧄
+il fungo|i funghi|mushroom|🍄
+la frutta||fruit|🧺
+la mela|le mele|apple|🍎
+la banana|le banane|banana|🍌
+l'arancia (f)|le arance|orange (fruit)|🍊
+la fragola|le fragole|strawberry|🍓
+il limone|i limoni|lemon|🍋
+l'olio (m)|gli oli|oil|🫒
+il sale|i sali|salt|🧂
+lo zucchero|gli zuccheri|sugar|
+il burro|i burri|butter|🧈
+il gelato|i gelati|ice cream|🍨
+il dolce|i dolci|dessert|🍰
+# At the bar and restaurant
+l'acqua (f)|le acque|water|💧
+il caffè|i caffè|coffee|☕
+il tè|i tè|tea|🍵
+il latte||milk|🥛
+il succo|i succhi|juice|🧃
+il vino|i vini|wine|🍷
+la birra|le birre|beer|🍺
+il ristorante|i ristoranti|restaurant|
+il bar|i bar|bar, café|
+il cameriere|i camerieri|waiter|
+il menù|i menù|menu|
+il tavolo|i tavoli|table (in a restaurant)|
+il piatto|i piatti|plate, dish|
+il bicchiere|i bicchieri|glass (for drinking)|
+la tazza|le tazze|cup|
+la bottiglia|le bottiglie|bottle|
+la forchetta|le forchette|fork|
+il coltello|i coltelli|knife|🔪
+il cucchiaio|i cucchiai|spoon|🥄
+la colazione|le colazioni|breakfast|🥐
+il pranzo|i pranzi|lunch|
+la cena|le cene|dinner|
+il conto|i conti|bill|🧾
+la mancia|le mance|tip (for service)|
+la fame||hunger|
+la sete||thirst|
+vorrei||I would like|
+# Home and things
+la casa|le case|house, home|🏠
+l'appartamento (m)|gli appartamenti|apartment|🏢
+la stanza|le stanze|room|
+la cucina|le cucine|kitchen|
+il bagno|i bagni|bathroom|🚽
+la camera da letto|le camere da letto|bedroom|
+il letto|i letti|bed|🛏️
+la sedia|le sedie|chair|🪑
+la porta|le porte|door|🚪
+la finestra|le finestre|window|🪟
+la chiave|le chiavi|key|🔑
+la luce|le luci|light|💡
+il frigorifero|i frigoriferi|fridge|
+la doccia|le docce|shower|🚿
+lo specchio|gli specchi|mirror|🪞
+il telefono|i telefoni|phone|📞
+l'orologio (m)|gli orologi|clock, watch|⌚
+il regalo|i regali|gift|🎁
+la cosa|le cose|thing|
+# Clothes
+i vestiti||clothes|
+la camicia|le camicie|shirt|👔
+la maglietta|le magliette|T-shirt|👕
+i pantaloni||trousers|👖
+la gonna|le gonne|skirt|
+il vestito|i vestiti|dress, suit|👗
+la giacca|le giacche|jacket|
+il cappotto|i cappotti|coat|🧥
+la scarpa|le scarpe|shoe|👟
+il cappello|i cappelli|hat|🎩
+gli occhiali||glasses (to see)|👓
+la borsa|le borse|bag, handbag|👜
+lo zaino|gli zaini|backpack|🎒
+l'ombrello (m)|gli ombrelli|umbrella|☂️
+# Body and health
+il corpo|i corpi|body|
+la testa|le teste|head|
+i capelli||hair|💇
+il viso|i visi|face|
+l'occhio (m)|gli occhi|eye|👁️
+l'orecchio (m)|le orecchie|ear|👂
+il naso|i nasi|nose|👃
+la bocca|le bocche|mouth|👄
+il dente|i denti|tooth|🦷
+la mano|le mani|hand|✋
+il braccio|le braccia|arm|💪
+la gamba|le gambe|leg|🦵
+il piede|i piedi|foot|🦶
+il cuore|i cuori|heart|❤️
+il medico|i medici|doctor|🩺
+la medicina|le medicine|medicine|💊
+la febbre|le febbri|fever|🤒
+malato||ill, sick|
+stanco||tired|🥱
+aiuto!||help!|🆘
+# City and places
+la città|le città|city|🏙️
+la strada|le strade|street, road|🛣️
+la piazza|le piazze|square (in a town)|
+il negozio|i negozi|shop|🏪
+il supermercato|i supermercati|supermarket|🛒
+il mercato|i mercati|market|
+la banca|le banche|bank|🏦
+la farmacia|le farmacie|pharmacy|
+l'ospedale (m)|gli ospedali|hospital|🏥
+la chiesa|le chiese|church|⛪
+il museo|i musei|museum|🏛️
+il parco|i parchi|park|🏞️
+la scuola|le scuole|school|🏫
+l'albergo (m)|gli alberghi|hotel|🏨
+la spiaggia|le spiagge|beach|🏖️
+il paese|i paesi|country, village|
+l'Italia (f)||Italy|🇮🇹
+# Travel and directions
+il viaggio|i viaggi|journey, trip|
+il treno|i treni|train|🚆
+la stazione|le stazioni|station|🚉
+il binario|i binari|platform (at a station)|
+l'aereo (m)|gli aerei|plane|✈️
+l'aeroporto (m)|gli aeroporti|airport|
+l'autobus (m)|gli autobus|bus|🚌
+la macchina|le macchine|car|🚗
+la bicicletta|le biciclette|bicycle|🚲
+il biglietto|i biglietti|ticket|🎫
+la valigia|le valigie|suitcase|🧳
+il passaporto|i passaporti|passport|🛂
+la mappa|le mappe|map|🗺️
+a destra||on the right, to the right|➡️
+a sinistra||on the left, to the left|⬅️
+dritto||straight ahead|⬆️
+vicino||near|
+lontano||far|
+l'entrata (f)|le entrate|entrance|
+l'uscita (f)|le uscite|exit|
+# Nature, weather and animals
+il tempo|i tempi|weather, time|
+il sole|i soli|sun|🌞
+la luna|le lune|moon|🌕
+la stella|le stelle|star|⭐
+il cielo|i cieli|sky|
+la pioggia|le piogge|rain|🌧️
+la neve|le nevi|snow|🌨️
+il vento|i venti|wind|💨
+il mare|i mari|sea|🌊
+la montagna|le montagne|mountain|⛰️
+il fiume|i fiumi|river|
+l'albero (m)|gli alberi|tree|🌳
+il fiore|i fiori|flower|🌸
+l'animale (m)|gli animali|animal|
+il cane|i cani|dog|🐕
+il gatto|i gatti|cat|🐈
+il cavallo|i cavalli|horse|🐎
+l'uccello (m)|gli uccelli|bird|🐦
+caldo||hot, warm|🥵
+freddo||cold|🥶
+# Study and work
+lo studente|gli studenti|student|🧑‍🎓
+l'insegnante (m)|gli insegnanti|teacher|🧑‍🏫
+la lezione|le lezioni|lesson|
+il libro|i libri|book|📕
+il quaderno|i quaderni|notebook|📓
+la penna|le penne|pen|🖊️
+la carta|le carte|paper, card|
+la parola|le parole|word|
+la lingua|le lingue|language, tongue|👅
+la domanda|le domande|question|❓
+la risposta|le risposte|answer|
+l'esame (m)|gli esami|exam|
+l'università (f)|le università|university|
+il lavoro|i lavori|work, job|💼
+l'ufficio (m)|gli uffici|office|
+il collega|i colleghi|colleague|
+il computer|i computer|computer|💻
+i soldi||money|💶
+il problema|i problemi|problem|
+l'italiano (m)||Italian (the language)|
+# Essential verbs
+essere||to be|
+avere||to have|
+fare||to do, to make|
+andare||to go|
+venire||to come|
+stare||to stay, to be (feeling)|
+potere||can, to be able to|
+volere||to want|
+dovere||must, to have to|
+sapere||to know (a fact, how to)|
+conoscere||to know (a person, a place)|
+dire||to say|
+parlare||to speak|🗣️
+capire||to understand|
+vedere||to see|👀
+sentire||to hear, to feel|
+dare||to give|
+prendere||to take|
+mettere||to put|
+mi piace||I like (it pleases me)|👍
+# Everyday verbs
+mangiare||to eat|😋
+bere||to drink|
+cucinare||to cook|🍳
+dormire||to sleep|😴
+svegliarsi||to wake up|
+leggere||to read|📖
+scrivere||to write|✍️
+studiare||to study|
+imparare||to learn|
+lavorare||to work|
+comprare||to buy|🛍️
+pagare||to pay|💳
+aprire||to open|
+chiudere||to close|
+aspettare||to wait for|⏳
+cercare||to look for|🔍
+trovare||to find|
+chiamare||to call|
+camminare||to walk|🚶
+correre||to run|🏃
+viaggiare||to travel|
+arrivare||to arrive|
+partire||to leave, to depart|
+giocare||to play (a game)|🎮
+ascoltare||to listen to|🎧
+amare||to love|😍
+ricordare||to remember|
+dimenticare||to forget|
+# Describing words
+buono||good|
+cattivo||bad|
+grande||big|🐘
+piccolo||small|🐁
+nuovo||new|🆕
+vecchio||old|
+giovane||young|
+bello||beautiful|
+brutto||ugly|
+facile||easy|
+difficile||difficult|
+veloce||fast|🐇
+lento||slow|🐢
+alto||tall, high|🦒
+basso||short (height), low|
+lungo||long|
+corto||short (length)|
+pieno||full|
+vuoto||empty|
+aperto||open|
+chiuso||closed|
+caro||expensive, dear|
+economico||cheap|
+felice||happy|😊
+triste||sad|😢
+importante||important|❗
+# Small useful words
+molto||very, a lot|
+poco||little, not much|
+troppo||too, too much|
+più||more|➕
+meno||less|➖
+anche||also|
+solo||only, alone|
+sempre||always|
+mai||never|
+spesso||often|
+ancora||still, again|
+già||already|
+subito||right away|
+bene||well|
+male||badly|
+qui||here|📍
+là||there|
+con||with|
+senza||without|
+per||for|
+in||in|
+su||on|
+sotto||under|
+tra||between|
+tutto||everything, all|
+niente||nothing|
+qualcosa||something|

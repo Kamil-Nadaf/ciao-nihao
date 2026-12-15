@@ -18,6 +18,10 @@ Download the file for your device from the [**Releases**](../../releases/latest)
 
 Progress is saved on each device. Settings, Copy backup moves it between devices.
 
+## Other languages
+
+[`Language_Practice/`](Language_Practice/README.md) is the same idea for other languages, starting with Italian: 444 basic words with audio, cards, quizzes, a dictionary and your own words. Web: https://kamil-nadaf.github.io/HSK_Chinese/languages/
+
 ## More
 
 Developer notes (building, Docker, Pages): [`HSK_Sprint/README.md`](HSK_Sprint/README.md). The `HSK_*.html` / `.pdf` files are printable study sheets and homework.

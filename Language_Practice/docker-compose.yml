@@ -1,0 +1,7 @@
+services:
+  language-practice:
+    build: .
+    image: language-practice
+    restart: unless-stopped
+    ports:
+      - "8089:80"   # the HSK app uses 8088

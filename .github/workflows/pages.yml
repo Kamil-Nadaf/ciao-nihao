@@ -3,7 +3,7 @@ name: Publish web app (GitHub Pages)
 on:
   push:
     branches: [main]
-    paths: ["HSK_Sprint/site/**", ".github/workflows/pages.yml"]
+    paths: ["HSK_Sprint/site/**", "Language_Practice/site/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -24,8 +24,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Put both apps together (HSK at the root, languages in /languages/)
+        run: |
+          mkdir _site
+          cp -r HSK_Sprint/site/. _site/
+          cp -r Language_Practice/site _site/languages
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: HSK_Sprint/site
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

@@ -1,0 +1,95 @@
+# topic number | sentence, with *the words that can be blanked* | English
+1|*Ciao*, *come stai?*|Hi, how are you?
+1|Bene, *grazie*!|Well, thank you!
+1|Un caffè, *per favore*.|A coffee, please.
+1|*Buongiorno*, signora Rossi.|Good morning, Mrs Rossi.
+1|*Mi chiamo* Marco, *piacere*.|My name is Marco, nice to meet you.
+2|*Dove* è il bagno?|Where is the bathroom?
+2|*Chi* è quella ragazza?|Who is that girl?
+2|*Quando* arriva il treno?|When does the train arrive?
+2|Mi dispiace, *non capisco*.|I'm sorry, I don't understand.
+2|*Quanto* costa questo libro?|How much does this book cost?
+3|Ho *due* fratelli e una sorella.|I have two brothers and a sister.
+3|Il biglietto costa *dieci* euro.|The ticket costs ten euros.
+3|Ho *venti* anni.|I am twenty years old.
+3|Sono le *tre* del pomeriggio.|It is three in the afternoon.
+4|*Oggi* è *lunedì*.|Today is Monday.
+4|*Domani* vado a Roma.|Tomorrow I'm going to Rome.
+4|*Ieri* ho mangiato una pizza.|Yesterday I ate a pizza.
+4|Studio italiano ogni *giorno*.|I study Italian every day.
+4|Che *ora* è?|What time is it?
+5|Il mio *compleanno* è in *maggio*.|My birthday is in May.
+5|In *inverno* fa molto freddo.|In winter it is very cold.
+5|In *estate* andiamo al mare.|In summer we go to the seaside.
+5|In *agosto* i negozi sono chiusi.|In August the shops are closed.
+6|La mia *famiglia* è grande.|My family is big.
+6|Mio *padre* lavora in banca.|My father works in a bank.
+6|Questa è mia *sorella*.|This is my sister.
+6|Il mio *amico* abita a Milano.|My friend lives in Milan.
+6|Come si chiama tuo *figlio*?|What is your son's name?
+7|Il cielo è *azzurro*.|The sky is light blue.
+7|Ho una macchina *verde*.|I have a green car.
+7|Il tuo *colore* preferito è il *rosso*?|Is your favourite colour red?
+7|Il vino *bianco* è molto buono.|The white wine is very good.
+8|Mangio *pane* e *formaggio*.|I eat bread and cheese.
+8|Vorrei un *gelato* al *limone*.|I would like a lemon ice cream.
+8|La *pizza* è molto buona.|The pizza is very good.
+8|Non mangio la *carne*.|I don't eat meat.
+8|Compro una *mela* e una *banana*.|I buy an apple and a banana.
+9|*Vorrei* un *bicchiere* di *vino*.|I would like a glass of wine.
+9|Il *conto*, per favore.|The bill, please.
+9|Un *caffè* e un *succo* d'arancia.|A coffee and an orange juice.
+9|Ho *fame*, andiamo al *ristorante*!|I'm hungry, let's go to the restaurant!
+9|Bevo sempre *acqua* con la *cena*.|I always drink water with dinner.
+10|La mia *casa* è piccola.|My house is small.
+10|Dov'è la *chiave* della *porta*?|Where is the door key?
+10|Il libro è sul *letto*.|The book is on the bed.
+10|La *cucina* ha due finestre.|The kitchen has two windows.
+10|Questo *regalo* è per te.|This gift is for you.
+11|Questa *giacca* è troppo cara.|This jacket is too expensive.
+11|Cerco una *maglietta* bianca.|I'm looking for a white T-shirt.
+11|Piove: prendi l'*ombrello*!|It's raining: take the umbrella!
+11|Il mio *zaino* è pieno.|My backpack is full.
+12|Ho mal di *testa*.|I have a headache.
+12|Sono molto *stanco*.|I am very tired.
+12|Il bambino ha la *febbre*.|The child has a fever.
+12|Dammi la *mano*.|Give me your hand.
+13|La *farmacia* è vicino alla *stazione*.|The pharmacy is near the station.
+13|Andiamo al *museo* domani.|Let's go to the museum tomorrow.
+13|Roma è una *città* molto bella.|Rome is a very beautiful city.
+13|C'è un *supermercato* qui vicino?|Is there a supermarket near here?
+14|Il *treno* parte alle otto.|The train leaves at eight.
+14|Un *biglietto* per Firenze, per favore.|A ticket to Florence, please.
+14|Vado al lavoro in *bicicletta*.|I go to work by bicycle.
+14|Dove ho messo il *passaporto*?|Where did I put the passport?
+14|Vada *dritto* e poi *a destra*.|Go straight ahead and then to the right.
+15|Che *tempo* fa oggi?|What is the weather like today?
+15|Oggi fa *caldo*.|Today it is hot.
+15|Il *gatto* dorme sul letto.|The cat sleeps on the bed.
+15|Mi piace il *mare*.|I like the sea.
+15|La *luna* e le stelle sono belle.|The moon and the stars are beautiful.
+16|Leggo un *libro* interessante.|I am reading an interesting book.
+16|Ho una *domanda*.|I have a question.
+16|L'*esame* è domani mattina.|The exam is tomorrow morning.
+16|Che *lavoro* fai?|What job do you do?
+16|Lo *studente* scrive una lettera.|The student writes a letter.
+17|Voglio *andare* in Italia.|I want to go to Italy.
+17|Posso *vedere* il menù?|Can I see the menu?
+17|Devo *prendere* l'autobus.|I have to take the bus.
+17|Voglio *parlare* italiano bene.|I want to speak Italian well.
+18|Mi piace *leggere* la sera.|I like to read in the evening.
+18|Devo *comprare* il latte.|I have to buy milk.
+18|Puoi *aprire* la finestra?|Can you open the window?
+18|Voglio *dormire*, sono stanco.|I want to sleep, I'm tired.
+18|Posso *pagare* con la carta?|Can I pay by card?
+19|Il mio telefono è *nuovo*.|My phone is new.
+19|L'italiano non è *difficile*.|Italian is not difficult.
+19|Il museo è *aperto* oggi?|Is the museum open today?
+19|Il caffè è molto *buono*.|The coffee is very good.
+19|Questo treno è *veloce*.|This train is fast.
+20|Parlo *poco* italiano.|I speak little Italian.
+20|Non mangio *mai* la carne.|I never eat meat.
+20|Vorrei un tè *senza* zucchero.|I would like a tea without sugar.
+20|Vieni *con* me?|Are you coming with me?
+20|Abito *qui* da due anni.|I have lived here for two years.
+20|Va tutto *bene*?|Is everything going well?
