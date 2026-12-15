@@ -15,7 +15,7 @@ Open `http://<server or Tailscale name>:8089`. The HSK app keeps port 8088, so b
 
 ## Run it on GitHub Pages
 
-`.github/workflows/pages.yml` publishes both apps on every push to `main`: HSK stays at `/HSK_Chinese/`, this one is at `/HSK_Chinese/languages/`.
+`.github/workflows/pages.yml` publishes both apps on every push to `main`: HSK stays at `/ciao-nihao/`, this one is at `/ciao-nihao/languages/`.
 
 ## Where things are saved
 

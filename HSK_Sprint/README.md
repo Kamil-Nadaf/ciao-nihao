@@ -57,7 +57,7 @@ Choose one:
 
 There is no App Store version, because Apple only allows installs through a paid developer account. Use the web app instead:
 
-1. Open **Safari** (it must be Safari) and go to `https://kamil-nadaf.github.io/HSK_Chinese/`.
+1. Open **Safari** (it must be Safari) and go to `https://kamil-nadaf.github.io/ciao-nihao/`.
 2. Tap the **Share** button (square with an arrow).
 3. Scroll down and tap **Add to Home Screen**, then **Add**.
 4. Open it from the new icon on the Home Screen. It runs full screen and works offline after the first visit.
@@ -66,7 +66,7 @@ Daily reminders are not supported on iPhone and iPad. Use the Reminders app if y
 
 ### In any browser
 
-Open `https://kamil-nadaf.github.io/HSK_Chinese/` on a phone or computer. In Chrome or Edge you can click the install icon in the address bar to install it as an app. After the first visit it also works offline.
+Open `https://kamil-nadaf.github.io/ciao-nihao/` on a phone or computer. In Chrome or Edge you can click the install icon in the address bar to install it as an app. After the first visit it also works offline.
 
 ### On a server (Docker)
 
