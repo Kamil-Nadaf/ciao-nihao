@@ -28,7 +28,7 @@ jobs:
         run: |
           docker compose up -d --build
           for i in 1 2 3 4 5; do curl -fsS -o /dev/null http://localhost:8089/ && break; sleep 2; done
-          curl -fsS http://localhost:8089/ | grep -q "Language Practice Sheet"
+          curl -fsS http://localhost:8089/ | grep -q "Ciao Nihao"
           curl -fsS -o /dev/null http://localhost:8089/packs/it.js
           docker compose down
       - uses: docker/setup-buildx-action@v3

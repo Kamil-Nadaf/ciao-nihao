@@ -1,10 +1,11 @@
-<title>HSK Practice Sheet</title>
+<title>Ciao Nihao: learn Chinese and Italian</title>
 <meta name="theme-color" content="#0F6E7A">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <script>/* one link for every language: reopen the one chosen last in Settings */
-try{if(/^https?:$/.test(location.protocol)&&localStorage.getItem('practice.lang')==='other')location.replace('languages/')}catch(e){}</script>
+try{if(/^https?:$/.test(location.protocol)){if(localStorage.getItem('practice.lang')==='other')location.replace('languages/');
+  window.FIRSTVISIT=!['practice.lang','hsk1sprint.v1','language-practice.v1'].some(k=>localStorage.getItem(k))}else document.title='HSK Practice Sheet'}catch(e){}</script>
 <style>
 /*FONTFACE*/
 /* Themes. Light and Dark take an accent colour (data-accent). Paper is black and white; Glass is dark glass with green glow.
@@ -1196,8 +1197,11 @@ function openSettings(){if(view==='me'){const y=scrollY;render();scrollTo(0,y)}e
 function vMe(){mount(`<div class="top"><button class="btn sm" data-act="back">← Back</button><div class="sp"></div><b>Profile and settings</b></div><div class="card page">`+settingsHTML()+`</div>`);langSec()}
 /* the other languages live next to this app in languages/; where they are missing (APK, desktop) nothing is shown */
 let OTHER=null;
-async function langSec(){if(!/^https?:$/.test(location.protocol))return;
-  if(!OTHER)try{const r=await fetch('languages/packs/list.json');if(!r.ok)return;OTHER=await r.json()}catch(e){return}
+async function others(){if(!OTHER&&/^https?:$/.test(location.protocol))try{const r=await fetch('languages/packs/list.json');if(r.ok)OTHER=await r.json()}catch(e){}return OTHER}
+async function firstChoice(){if(!window.FIRSTVISIT||!await others()||view!=='home')return;
+  const row=(a,f,n,t)=>`<button class="paper-row" ${a}><span style="font-size:30px">${f}</span><span class="t"><b>${esc(n)}</b><small>${t}</small></span></button>`;
+  sheet(`<h2>What do you want to learn?</h2><div class="paper">${row('data-act="stayzh"','🇨🇳','Chinese (HSK)','Characters, pinyin, writing and a mock exam')}${OTHER.map(l=>row(`data-act="golang" data-c="${esc(l.code)}"`,esc(l.flag),l.name,`${+l.words} basic words, grammar and verbs`)).join('')}</div><p class="small muted">You can change this any time in Settings.</p>`)}
+async function langSec(){if(!await others())return;
   let own=[];try{own=(JSON.parse(localStorage.getItem('language-practice.v1')||'{}').langs||[]).map(l=>({code:l.code,name:l.name,flag:''}))}catch(e){}
   const b=$('#langsec');if(b)b.innerHTML=`<h3 class="sec3">Language to learn</h3><div class="chips" role="group" aria-label="Language to learn" style="margin-top:10px"><button class="chip" aria-pressed="true">🇨🇳 Chinese (HSK)</button>${OTHER.concat(own).map(l=>`<button class="chip" aria-pressed="false" data-act="golang" data-c="${esc(l.code)}">${l.flag?esc(l.flag)+' ':''}${esc(l.name)}</button>`).join('')}</div><p class="small muted" style="margin-top:8px">Each language keeps its own words and progress. This link opens the one you chose last.</p>`}
 function openGoal(){const g=goal();
@@ -1300,6 +1304,7 @@ const A={
     if(em&&!/^\S+@\S+\.\S+$/.test(em)){toast('That email does not look right');return}
     p.email=em;r.time=$('#pf-t').value||'20:00';saveNow();applyReminder();render();openSettings();toast('Saved')},
   settings(){openSettings()},grammar(){openGrammar()},
+  stayzh(){try{localStorage.setItem('practice.lang','zh')}catch(e){}closeSheet()},
   golang(d){saveNow();try{localStorage.setItem('practice.lang','other')}catch(e){}location.href='languages/?l='+encodeURIComponent(d.c)},
   closesheet(d,e){if(e.target.closest('[data-stop]')&&!e.target.closest('button[data-act="closesheet"]'))return;closeSheet()},
   scope(d){const k=d.k;if(k==='all')S.set.scope=[];else{const i=S.set.scope.indexOf(k);if(i>=0)S.set.scope.splice(i,1);else S.set.scope.push(k)}save();render()},
@@ -1370,7 +1375,7 @@ window.__enum=()=>{const o=new Set();
   return [...o]};
 window.__fnv=fnv;
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
-render();applyReminder();
+render();applyReminder();firstChoice();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)applyReminder()});
 })();
 </script>

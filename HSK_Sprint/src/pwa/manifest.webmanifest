@@ -1,7 +1,7 @@
 {
-  "name": "HSK Practice Sheet",
-  "short_name": "HSK Practice Sheet",
-  "description": "Active-recall practice for HSK 1",
+  "name": "Ciao Nihao",
+  "short_name": "Ciao Nihao",
+  "description": "Flash cards, quizzes, grammar and listening practice for Chinese (HSK) and Italian. Free, no account needed.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

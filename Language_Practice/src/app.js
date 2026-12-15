@@ -45,7 +45,7 @@ function applyTheme(){const t=S.set.theme,r=document.documentElement,dark=t==='d
   const m=$('meta[name=theme-color]');if(m)m.content=getComputedStyle(r).getPropertyValue('--bg').trim()||'#F4EEE2'}
 /* the HSK app sits one folder up when both are hosted together; alone (Docker on 8089, preview) it is not offered */
 let HSK=false;
-if(/^https?:$/.test(location.protocol)&&!window.PREVIEW)fetch('../manifest.webmanifest').then(r=>r.ok?r.json():null).then(m=>{if(m&&/^HSK/.test(m.name||'')){HSK=true;if(view==='me')keep(render)}}).catch(()=>{});
+if(/^https?:$/.test(location.protocol)&&!window.PREVIEW)fetch('../manifest.webmanifest').then(r=>r.ok?r.json():null).then(m=>{if(m&&/^(HSK|Ciao Nihao)/.test(m.name||'')){HSK=true;if(view==='me')keep(render)}}).catch(()=>{});
 {const want=new URLSearchParams(location.search).get('l');if(want){if(window.PACKLIST.some(p=>p.code===want)||S.langs.some(l=>l.code===want)){S.cur=want;saveNow()}history.replaceState(null,'',location.pathname)}}
 applyTheme();if(mq&&mq.addEventListener)mq.addEventListener('change',applyTheme);
 
