@@ -20,7 +20,9 @@ Progress is saved on each device. Settings, Copy backup moves it between devices
 
 ## Other languages
 
-[`Language_Practice/`](Language_Practice/README.md) is the same idea for other languages, starting with Italian: 444 basic words with audio, cards, quizzes, grammar lessons, verb tables for every tense, a dictionary and your own words. Web: https://kamil-nadaf.github.io/ciao-nihao/languages/
+[`Language_Practice/`](Language_Practice/README.md) is the same idea for other languages, starting with Italian: 444 basic words with audio, cards, quizzes, grammar lessons, verb tables for every tense, a dictionary and your own words. Open the same link and choose it under Settings, Language to learn.
+
+Both on your own server with one link: `docker compose up -d --build` in this folder, then `http://server:8088` (stop the separate HSK container first, it uses the same port).
 
 ## More
 

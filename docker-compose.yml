@@ -1,0 +1,7 @@
+services:
+  ciao-nihao:
+    build: .
+    image: ciao-nihao
+    restart: unless-stopped
+    ports:
+      - "8088:80"

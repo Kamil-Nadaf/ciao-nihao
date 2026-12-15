@@ -251,6 +251,7 @@ def main():
     open(os.path.join(SITE, 'index.html'), 'w', encoding='utf8').write(page.replace('<!--PWA-->', pwa).replace('<!--INLINE-->\n', ''))
     for p in packs:
         write_pack(os.path.join(SITE, 'packs'), p)
+    open(os.path.join(SITE, 'packs', 'list.json'), 'w', encoding='utf8').write(js(lst) + '\n')   # read by the HSK app's language switch
     for f in glob.glob(os.path.join(H, 'pwa', '*')):
         shutil.copy(f, SITE)
 

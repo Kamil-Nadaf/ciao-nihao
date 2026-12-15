@@ -452,6 +452,10 @@ const mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
 function applyTheme(){const t=S.set.theme,r=document.documentElement,dark=t==='dark'||t==='glass'||(t==='auto'&&mq&&mq.matches);
   r.dataset.look=t==='paper'?'paper':t==='glass'?'glass':'book';r.dataset.mode=t==='paper'?'light':dark?'dark':'light';r.dataset.accent=S.set.accent;
   const m=$('meta[name=theme-color]');if(m)m.content=getComputedStyle(r).getPropertyValue('--bg').trim()||'#F4EEE2'}
+/* the HSK app sits one folder up when both are hosted together; alone (Docker on 8089, preview) it is not offered */
+let HSK=false;
+if(/^https?:$/.test(location.protocol)&&!window.PREVIEW)fetch('../manifest.webmanifest').then(r=>r.ok?r.json():null).then(m=>{if(m&&/^HSK/.test(m.name||'')){HSK=true;if(view==='me')keep(render)}}).catch(()=>{});
+{const want=new URLSearchParams(location.search).get('l');if(want){if(window.PACKLIST.some(p=>p.code===want)||S.langs.some(l=>l.code===want)){S.cur=want;saveNow()}history.replaceState(null,'',location.pathname)}}
 applyTheme();if(mq&&mq.addEventListener)mq.addEventListener('change',applyTheme);
 
 /* ---------- current language ---------- */
@@ -931,7 +935,7 @@ function impHTML(){const a=AD.imp;if(!a)return'';const ok=a.filter(x=>x.e&&!x.ha
 /* ---------- sheets and settings ---------- */
 const SPOKEN=[['Arabic','ar-SA'],['Chinese','zh-CN'],['Dutch','nl-NL'],['English','en-GB'],['French','fr-FR'],['German','de-DE'],['Greek','el-GR'],['Hindi','hi-IN'],['Japanese','ja-JP'],['Korean','ko-KR'],['Marathi','mr-IN'],['Polish','pl-PL'],['Portuguese','pt-PT'],['Portuguese (Brazil)','pt-BR'],['Russian','ru-RU'],['Spanish','es-ES'],['Spanish (Latin America)','es-MX'],['Swedish','sv-SE'],['Turkish','tr-TR'],['Other','']];
 function openLangs(){const all=window.PACKLIST.map(p=>({...p,n:p.words})).concat(S.langs.map(l=>({...l,own:1,n:((S.L[l.code]||{}).custom||[]).length})));
-  sheet(`<h2>Languages</h2><div class="paper">${all.map(l=>`<div class="row"><button class="paper-row" data-act="setlang" data-c="${esc(l.code)}" ${l.code===S.cur?'aria-current="true" style="border-color:var(--accent)"':''}><span style="font-size:24px">${l.flag||''}</span><span class="t"><b>${esc(l.name)}</b><small>${l.own?plural(l.n,'word')+' of your own':l.n+' built-in words'}</small></span>${l.code===S.cur?'<span class="tag">Now</span>':''}</button>${l.own?`<button class="btn sm bad" data-act="dellang" data-c="${esc(l.code)}" aria-label="Delete ${esc(l.name)}">✕</button>`:''}</div>`).join('')}</div>
+  sheet(`<h2>Languages</h2><div class="paper">${HSK?'<button class="paper-row" data-act="gohsk"><span style="font-size:24px">🇨🇳</span><span class="t"><b>Chinese (HSK)</b><small>Characters, writing and mock exam</small></span></button>':''}${all.map(l=>`<div class="row"><button class="paper-row" data-act="setlang" data-c="${esc(l.code)}" ${l.code===S.cur?'aria-current="true" style="border-color:var(--accent)"':''}><span style="font-size:24px">${l.flag||''}</span><span class="t"><b>${esc(l.name)}</b><small>${l.own?plural(l.n,'word')+' of your own':l.n+' built-in words'}</small></span>${l.code===S.cur?'<span class="tag">Now</span>':''}</button>${l.own?`<button class="btn sm bad" data-act="dellang" data-c="${esc(l.code)}" aria-label="Delete ${esc(l.name)}">✕</button>`:''}</div>`).join('')}</div>
   <div class="card" style="display:flex;flex-direction:column;gap:12px"><b>Start another language</b><p class="small muted">It starts empty and you add the words. Cards and quizzes work the same way.</p>
    <div class="f"><label for="nl-v">Language and voice</label><select id="nl-v">${SPOKEN.map(x=>`<option value="${x[1]}">${x[0]}</option>`).join('')}</select></div><div class="f"><label for="nl-n">Name (optional)</label><input id="nl-n" maxlength="30" placeholder="Same as above"></div>
    <button class="btn" data-act="newlang">Add language</button></div><button class="btn block ghost" data-act="closesheet">Close</button>`)}
@@ -942,6 +946,7 @@ function vMe(){const s=S.set,on=(o,v)=>`<button class="chip" aria-pressed="${v}"
   const PAL=[['amber','Amber','#9A5200'],['jade','Jade','#0F6E7A'],['indigo','Indigo','#1D4FB8'],['plum','Plum','#8A2F78'],['rose','Rose','#B5264B'],['ink','Ink','#2B3440']],plain=s.theme==='paper'||s.theme==='glass';
   mount(`<div class="top"><button class="btn sm" data-act="back">← Back</button><div class="sp"></div><b>Settings</b></div><div class="card page">
   <div class="f"><label for="pf-n">Your name</label><input id="pf-n" value="${esc(S.profile.name)}" maxlength="40" autocomplete="name"></div><p class="small muted">Everything is saved in this browser only. There is no account.</p>
+  <h3 class="sec3">Language to learn</h3><div class="chips" role="group" aria-label="Language to learn">${HSK?'<button class="chip" aria-pressed="false" data-act="gohsk">🇨🇳 Chinese (HSK)</button>':''}${window.PACKLIST.concat(S.langs).map(l=>`<button class="chip" aria-pressed="${l.code===S.cur}" data-act="setlang" data-c="${esc(l.code)}">${l.flag?l.flag+' ':''}${esc(l.name)}</button>`).join('')}<button class="chip" data-act="langs">+ Add</button></div><p class="small muted">Each language keeps its own words and progress.</p>
   <h3 class="sec3">Theme</h3><div class="chips">${[['auto','Auto'],['light','Light'],['dark','Dark'],['paper','Paper'],['glass','Glass']].map(a=>`<button class="chip" aria-pressed="${s.theme===a[0]}" data-act="theme" data-t="${a[0]}">${a[1]}</button>`).join('')}</div>
   ${plain?'':`<div class="chips">${PAL.map(a=>`<button class="chip" aria-pressed="${s.accent===a[0]}" data-act="accent" data-a="${a[0]}"><span class="swatch" style="background:${a[2]}"></span>${a[1]}</button>`).join('')}</div>`}
   <h3 class="sec3">Study</h3><div class="toggle"><span>Goal<br><span class="small muted">${esc(goalTxt())}</span></span><button class="btn sm" data-act="goal">Edit goal</button></div>
@@ -965,7 +970,7 @@ const keep=f=>{const y=scrollY;f();window.scrollTo(0,y)};
 const A={
   tab(d){closeSheet();ST=QZ=TY=SB=null;AD={edit:null,imp:null,note:''};go(d.v)},
   stop(){ST=QZ=TY=SB=null;go('home')},say(d){speak(d.t)},
-  langs(){openLangs()},setlang(d){if(d.c===S.cur)return closeSheet();S.cur=d.c;saveNow();DQ={q:'',r:[]};AD={edit:null,imp:null,note:''};boot()},
+  langs(){openLangs()},gohsk(){saveNow();try{localStorage.setItem('practice.lang','zh')}catch(e){}location.href='../'},setlang(d){if(d.c===S.cur)return closeSheet();S.cur=d.c;saveNow();DQ={q:'',r:[]};AD={edit:null,imp:null,note:''};boot()},
   newlang(){const s=$('#nl-v'),nm=$('#nl-n').value.trim()||(s.value?s.options[s.selectedIndex].text:'');if(!nm){toast('Give the language a name');$('#nl-n').focus();return}
     const code='my-'+Date.now().toString(36);S.langs.push({code,name:nm,tts:s.value});S.L[code]=newLang();S.cur=code;saveNow();DQ={q:'',r:[]};boot()},
   dellang(d,b){const l=S.langs.find(x=>x.code===d.c);twice(b,'dl'+d.c,'Delete '+l.name+' and its words?',()=>{S.langs=S.langs.filter(x=>x.code!==d.c);delete S.L[d.c];const was=S.cur===d.c;if(was)S.cur=window.PACKLIST[0].code;saveNow();if(was)boot().then(openLangs);else openLangs()})},

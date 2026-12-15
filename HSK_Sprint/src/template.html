@@ -3,6 +3,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <meta name="claude:viewport-fit-sides" content="cover">
+<script>/* one link for every language: reopen the one chosen last in Settings */
+try{if(/^https?:$/.test(location.protocol)&&localStorage.getItem('practice.lang')==='other')location.replace('languages/')}catch(e){}</script>
 <style>
 /*FONTFACE*/
 /* Themes. Light and Dark take an accent colour (data-accent). Paper is black and white; Glass is dark glass with green glow.
@@ -1191,7 +1193,13 @@ function openAdd(msg,lec){
 function openGrammar(){
   sheet(`<h2>Grammar patterns</h2><p class="small muted">Taken from your teacher's notes.</p>`+DATA.grammar.map(g=>`<div class="gr"><h3>${esc(g.t)}</h3><div class="pat">${esc(g.p)}</div>${g.e.map(x=>`<div class="eg"><b>${esc(x[0])}</b> ${esc(x[1])} · ${esc(x[2])}</div>`).join('')}${g.n?`<div class="small">${esc(g.n)}</div>`:''}</div>`).join('')+`<button class="btn block" data-act="closesheet">Close</button>`)}
 function openSettings(){if(view==='me'){const y=scrollY;render();scrollTo(0,y)}else{prevView=view;prevVp=vp;go('me')}}
-function vMe(){mount(`<div class="top"><button class="btn sm" data-act="back">← Back</button><div class="sp"></div><b>Profile and settings</b></div><div class="card page">`+settingsHTML()+`</div>`)}
+function vMe(){mount(`<div class="top"><button class="btn sm" data-act="back">← Back</button><div class="sp"></div><b>Profile and settings</b></div><div class="card page">`+settingsHTML()+`</div>`);langSec()}
+/* the other languages live next to this app in languages/; where they are missing (APK, desktop) nothing is shown */
+let OTHER=null;
+async function langSec(){if(!/^https?:$/.test(location.protocol))return;
+  if(!OTHER)try{const r=await fetch('languages/packs/list.json');if(!r.ok)return;OTHER=await r.json()}catch(e){return}
+  let own=[];try{own=(JSON.parse(localStorage.getItem('language-practice.v1')||'{}').langs||[]).map(l=>({code:l.code,name:l.name,flag:''}))}catch(e){}
+  const b=$('#langsec');if(b)b.innerHTML=`<h3 class="sec3">Language to learn</h3><div class="chips" role="group" aria-label="Language to learn" style="margin-top:10px"><button class="chip" aria-pressed="true">🇨🇳 Chinese (HSK)</button>${OTHER.concat(own).map(l=>`<button class="chip" aria-pressed="false" data-act="golang" data-c="${esc(l.code)}">${l.flag?esc(l.flag)+' ':''}${esc(l.name)}</button>`).join('')}</div><p class="small muted" style="margin-top:8px">Each language keeps its own words and progress. This link opens the one you chose last.</p>`}
 function openGoal(){const g=goal();
   sheet(`<h2>Your goal</h2><p class="small muted">Set what you are working towards and when. New words are spread over the days left, or you can fix a number a day.</p>
   <div class="toggle"><label for="g-l">Goal</label><input id="g-l" value="${esc(g.label||'exam')}" maxlength="30" style="max-width:60%;font-size:16px" placeholder="exam"></div>
@@ -1210,6 +1218,7 @@ function settingsHTML(){
   <p class="small muted">Saved on this device only. There is no account or login.</p>
   <div class="toggle"><label for="pf-n">Name</label><input id="pf-n" value="${esc(p.name)}" autocomplete="name" style="padding:8px;font-size:16px;max-width:60%"></div>
   <div class="toggle"><label for="pf-e">Email</label><input id="pf-e" type="email" value="${esc(p.email)}" autocomplete="email" style="padding:8px;font-size:16px;max-width:60%"></div>
+  <div id="langsec"></div>
   <h3 class="sec3">Theme</h3>
   <div class="chips" role="group" aria-label="Theme">${LOOKS.map(a=>`<button class="chip" aria-pressed="${th===a[0]}" data-act="theme" data-t="${a[0]}">${a[1]}</button>`).join('')}</div>
   ${plain?`<p class="small muted">${th==='paper'?'Paper is black ink on white, with red only for mistakes.':'Glass is always dark, with green glow.'} Pick Auto, Light or Dark to use an accent colour.</p>`:`<h4 style="margin:6px 0 0;font-size:13px;color:var(--muted);font-weight:600">Accent colour (works in light and dark)</h4>
@@ -1291,6 +1300,7 @@ const A={
     if(em&&!/^\S+@\S+\.\S+$/.test(em)){toast('That email does not look right');return}
     p.email=em;r.time=$('#pf-t').value||'20:00';saveNow();applyReminder();render();openSettings();toast('Saved')},
   settings(){openSettings()},grammar(){openGrammar()},
+  golang(d){saveNow();try{localStorage.setItem('practice.lang','other')}catch(e){}location.href='languages/?l='+encodeURIComponent(d.c)},
   closesheet(d,e){if(e.target.closest('[data-stop]')&&!e.target.closest('button[data-act="closesheet"]'))return;closeSheet()},
   scope(d){const k=d.k;if(k==='all')S.set.scope=[];else{const i=S.set.scope.indexOf(k);if(i>=0)S.set.scope.splice(i,1);else S.set.scope.push(k)}save();render()},
   weakonly(){S.set.weak=!S.set.weak;save();render()},
