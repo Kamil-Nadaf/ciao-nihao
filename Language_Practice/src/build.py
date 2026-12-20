@@ -7,6 +7,9 @@ Audio clips are made first by gen_audio.py. Words without a clip use the device'
 """
 import base64, glob, json, os, re, shutil, sys, unicodedata
 H = os.path.dirname(os.path.abspath(__file__))
+SHARED = os.path.join(H, '..', '..', 'shared')
+sys.path.insert(0, SHARED)
+from listen_text import en_say   # noqa: E402
 SITE = os.path.join(H, '..', 'site')
 
 
@@ -232,7 +235,7 @@ def main():
     fonts = ''.join(font('IBM Plex Sans', f'ibm-plex-sans-{s}-{w}-normal.woff2', w, r) for w in (400, 600) for s, r in (('latin', LAT), ('latin-ext', EXT)))
     fonts += ''.join(font('IBM Plex Serif', f'ibm-plex-serif-{s}-600-normal.woff2', 600, r) for s, r in (('latin', LAT), ('latin-ext', EXT)))
     lst = [{'code': p['code'], 'name': p['name'], 'flag': p['flag'], 'words': len(p['vocab'])} for p in packs]
-    page = read('index.tpl.html').replace('/*FONTS*/', fonts).replace('/*CSS*/', read('style.css')).replace('/*PACKLIST*/', js(lst)).replace('/*APP*/', read('app.js').replace('</script', '<\\/script'))
+    page = read('index.tpl.html').replace('/*FONTS*/', fonts).replace('/*CSS*/', read('style.css')).replace('/*PACKLIST*/', js(lst)).replace('/*APP*/', (open(os.path.join(SHARED, 'listen.js'), encoding='utf8').read() + '\n' + read('app.js')).replace('</script', '<\\/script'))
 
     if '--preview' in sys.argv:               # a few files with the audio packed in, for places that cannot serve the mp3 folder
         out = sys.argv[sys.argv.index('--preview') + 1]
@@ -242,8 +245,10 @@ def main():
         for p in packs:
             write_pack(os.path.join(out, 'packs'), p)
             words = {fnv(t) for t in clips(p)}
-            for name, keys in (('audio', [a for a in p['audio'] if a in words]), ('audio-verbs', [a for a in p['audio'] if a not in words])):
-                d = {a: base64.b64encode(open(os.path.join(SITE, 'audio', p['code'], a + '.mp3'), 'rb').read()).decode() for a in keys}
+            en = {'en/' + fnv(en_say(v['e'])) for v in p['vocab']}
+            en = sorted(k for k in en if os.path.exists(os.path.join(SITE, 'audio', k + '.mp3')))
+            for name, keys in (('audio', [a for a in p['audio'] if a in words] + en), ('audio-verbs', [a for a in p['audio'] if a not in words])):
+                d = {a: base64.b64encode(open(os.path.join(SITE, 'audio', a + '.mp3') if a.startswith('en/') else os.path.join(SITE, 'audio', p['code'], a + '.mp3'), 'rb').read()).decode() for a in keys}
                 open(os.path.join(out, 'packs', f"{p['code']}-{name}.js"), 'w', encoding='utf8').write('window.AUDIODATA=Object.assign(window.AUDIODATA||{},' + js(d) + ');\n')
         return
     pwa = '<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" href="icon-192.png">\n<link rel="apple-touch-icon" href="icon-192.png">'
@@ -252,6 +257,7 @@ def main():
     for p in packs:
         write_pack(os.path.join(SITE, 'packs'), p)
     open(os.path.join(SITE, 'packs', 'list.json'), 'w', encoding='utf8').write(js(lst) + '\n')   # read by the HSK app's language switch
+    shutil.copy(os.path.join(SHARED, 'listen.js'), os.path.join(H, '..', '..', 'HSK_Sprint', 'site', 'listen.js'))   # the Chinese app loads the same player
     for f in glob.glob(os.path.join(H, 'pwa', '*')):
         shutil.copy(f, SITE)
 

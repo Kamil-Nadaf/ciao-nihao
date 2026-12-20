@@ -18,6 +18,10 @@ Download the file for your device from the [**Releases**](../../releases/latest)
 
 Progress is saved on each device. Settings, Copy backup moves it between devices.
 
+## Listen while you travel
+
+Both apps have **Listen** on the Today screen: each word, then its meaning in English, as one track that keeps playing with the screen locked. The player is `shared/listen.js`. After changing word lists, run `python3 shared/gen_en_audio.py` for the English clips.
+
 ## Other languages
 
 [`Language_Practice/`](Language_Practice/README.md) is the same idea for other languages, starting with Italian: 444 basic words with audio, cards, quizzes, grammar lessons, verb tables for every tense, a dictionary and your own words. Open the same link and choose it under Settings, Language to learn.

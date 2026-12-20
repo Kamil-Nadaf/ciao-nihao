@@ -36,6 +36,10 @@ A heading starts a new list. A line with no meaning is filled in from the dictio
 
 Built-in words and sentences have recorded audio. Words you add use the device's own voice.
 
+## Listen
+
+**Listen** (on Today and on each topic) reads each word, then its meaning in English, as one track. It keeps playing with the screen locked, and earphone buttons skip words. Choose today's words, a topic, the words you have learned, weak words or everything; word or meaning first; pause length; speed. **Download MP3** saves the track for offline listening. The English clips are in `site/audio/en/`, made by `shared/gen_en_audio.py`. Words you add yourself have no recording, so they are left out.
+
 ## Grammar
 
 The **Grammar** tab has the lessons, verb tables and verb drills. Tables exist for the 54 key verbs and about 3,400 others; search by infinitive, by any form (capiscono) or in English. Drills let you pick the tenses and verb groups, then choose the form, type it or name the tense. Forms you get wrong come back more often.

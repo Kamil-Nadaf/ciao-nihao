@@ -3,6 +3,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <meta name="claude:viewport-fit-sides" content="cover">
+<script src="listen.js"></script>
 <script>/* one link for every language: reopen the one chosen last in Settings */
 try{if(/^https?:$/.test(location.protocol)){if(localStorage.getItem('practice.lang')==='other')location.replace('languages/');
   window.FIRSTVISIT=!['practice.lang','hsk1sprint.v1','language-practice.v1'].some(k=>localStorage.getItem(k))}else document.title='HSK Practice Sheet'}catch(e){}</script>
@@ -431,7 +432,7 @@ function playUrls(urls,onfail){const id=++seqId;let i=0;const r=S.set.rate<.8?.8
   next()}
 function ttsSpeak(t){if(voice&&'speechSynthesis' in window){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.voice=voice;u.rate=S.set.rate;speechSynthesis.speak(u);return true}catch(e){}}return false}
 function onlineSpeak(t){playUrls(['https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=zh-CN&q='+encodeURIComponent(t)]);return true}
-function speak(t){stopAudio();const k=fnv(t);
+function speak(t){stopAudio();if(LSI)LSI.pause();const k=fnv(t);
   if(AU.has(k)){playUrls(['audio/'+k+'.mp3'],()=>ttsSpeak(t)||onlineSpeak(t));return true}
   const m=t.match(/^(.+?月)(.+?号)(星期.)$/);
   if(m&&m.slice(1).every(x=>AU.has(fnv(x)))){playUrls(m.slice(1).map(x=>'audio/'+fnv(x)+'.mp3'));return true}
@@ -500,11 +501,11 @@ let prevView='home',prevVp={};
 function go(v,p){view=v;vp=p||{};stopTimers();render();window.scrollTo(0,0)}
 function stopTimers(){clearTimeout(autoT);stopAudio()}
 function mount(html){$('#view').innerHTML=html}
-function renderTabs(){const main=['home','cards','quiz','write','exam'];const cur=({learn:'cards',sec:'cards',lsec:'lecs',study:'cards',type:'quiz',build:'quiz',qz:'quiz',qres:'quiz',wsess:'write',ex:'exam',exres:'exam'})[view]||view;
+function renderTabs(){const main=['home','cards','quiz','write','exam'];const cur=({listen:'home',learn:'cards',sec:'cards',lsec:'lecs',study:'cards',type:'quiz',build:'quiz',qz:'quiz',qres:'quiz',wsess:'write',ex:'exam',exres:'exam'})[view]||view;
   $('#tabs').innerHTML=`<button class="sbrand" data-act="settings" aria-label="Profile and settings"><b>汉语</b><span>HSK Practice Sheet</span></button>`+TABS.map(t=>`<button class="tab" data-act="tab" data-v="${t[0]}" ${t[0]===cur?'aria-current="page"':''}><span class="g">${t[2]}</span><span class="n">${t[1]==='Dict'?'Dict<span class="dx">ionary</span>':t[1]}</span></button>`).join('')}
 function updateMe(){const b=$('#me'),show=['home','cards','quiz','write','exam','dict','learn','sec','lsec','lecs'].includes(view);if(!b)return;b.hidden=!show;document.body.classList.toggle('hasme',show);
   b.textContent=((S.profile&&S.profile.name||'').trim().charAt(0).toUpperCase())||'学'}
-function render(){renderTabs();updateMe();document.body.classList.toggle('w',view==='home');({lecs:vLecs,learn:vLearn,sec:vSec,lsec:vLec,me:vMe,dict:vDict,home:vHome,cards:vCards,quiz:vQuiz,write:vWrite,exam:vExam,study:vStudy,qz:vQz,qres:vQres,type:vType,build:vBuild,wsess:vWsess,ex:vEx,exres:vExres})[view]()}
+function render(){renderTabs();updateMe();document.body.classList.toggle('w',view==='home');if(LSI)LSI.shown(view==='listen');({listen:()=>lsi().render($('#view')),lecs:vLecs,learn:vLearn,sec:vSec,lsec:vLec,me:vMe,dict:vDict,home:vHome,cards:vCards,quiz:vQuiz,write:vWrite,exam:vExam,study:vStudy,qz:vQz,qres:vQres,type:vType,build:vBuild,wsess:vWsess,ex:vEx,exres:vExres})[view]()}
 
 /* ---------- shared UI bits ---------- */
 function scopeChips(){const sc=S.set.scope;
@@ -544,6 +545,7 @@ function vHome(){
     <div class="big num">${due} to review, ${nNew} new</div></div>
     <p class="muted">About ${fmtMin(mins)}. ${gl.per>0?`Your goal is ${gl.per} new words a day.`:'New words are spread over the days left, so the load stays even.'}</p>
     <button class="btn primary block" data-act="study-today">${due+nNew?'Start today\'s session':'Nothing queued: cram anything'}</button>
+    ${window.makeListen?'<button class="btn block" data-act="listen">🎧 Listen to today\'s words</button>':''}
   </section>
   <div class="stats">
     <div class="stat"><b class="num">${k}<span class="muted small"> / ${tot}</span></b><span>words you know</span></div>
@@ -612,7 +614,7 @@ function vLec(){const k=vp.k,ls=LESSONS.find(l=>l.k===k);if(!ls)return go('learn
   mount(`<div class="top"><button class="btn sm" data-act="back-learn">← Lectures</button><div class="sp"></div><span class="small muted">${ix+1} of ${LESSONS.length}</span></div>
   <section class="card"><h2 style="font-size:22px">${lname(k)}</h2><p class="small muted" style="margin-top:4px">${esc(ls.t)} · ${it.length} words. Tap a card to hear it. Cover the pinyin and meaning to test yourself.</p></section>
   <div class="wgrid">${it.map(wc).join('')}</div>
-  <div class="row wrap"><button class="btn primary" data-act="lsec-cards" data-k="${k}">Practise as flash cards</button>
+  <div class="row wrap"><button class="btn primary" data-act="lsec-cards" data-k="${k}">Practise as flash cards</button>${window.makeListen?`<button class="btn" data-act="listen" data-s="lec" data-k="${k}">🎧 Listen</button>`:''}
     <button class="btn" data-act="lsec-read" data-k="${k}">${sd['L'+k]?'✓ Read':'Mark as read'}</button></div>
   <div class="row"><button class="btn sm" data-act="lsec" data-k="${ix?LESSONS[ix-1].k:k}" ${ix?'':'disabled'}>← Previous</button><div class="sp"></div><button class="btn sm" data-act="lsec" data-k="${ix<LESSONS.length-1?LESSONS[ix+1].k:k}" ${ix<LESSONS.length-1?'':'disabled'}>Next →</button></div>`)}
 function ensureSec(i){let n=0;SECS[i][1].forEach(w=>{if(!BYH[w[0]]&&addEntry(w[0],joinPy(w[1]),w[2],'13'))n++});if(n)saveNow();return n}
@@ -1253,7 +1255,24 @@ function settingsHTML(){
 
 /* ---------- actions ---------- */
 let resetArm=false;
+/* ---------- LISTEN: the player itself is in listen.js (from shared/listen.js) ---------- */
+let LSI=null,LSB=['home',{}];
+const getBytes=u=>fetch(u).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
+function lsi(){if(LSI||!window.makeListen)return LSI;
+  LSI=makeListen({key:'zh',brand:'Ciao Nihao',icon:'icon-512.png',name:()=>'Chinese',lang:()=>'zh-CN',toast,
+    quiet:stopAudio,back:()=>go(LSB[0],LSB[1]),open:()=>{if(view!=='listen')LSB=[view,vp];go('listen')},
+    word:it=>{const k=fnv(it.say);return AU.has(k)?getBytes('audio/'+k+'.mp3'):Promise.resolve(null)},
+    meaning:t=>getBytes('audio/en/'+fnv(t)+'.mp3'),
+    sets:()=>{const core=pool([]),l=L(),due=dueNow(core),nw=unseen(core).slice(0,Math.max(0,target()-l.new)),now=due.concat(nw),it=v=>({w:v.h,sub:v.p,e:v.e,say:v.h});
+      const met=V.filter(v=>seen(v.id)),recent=met.slice().sort((a,b)=>S.cards[b.id].last-S.cards[a.id].last).slice(0,30);
+      return[{k:'today',t:"Today's words",d:now.length?`${due.length} to review, ${nw.length} new`:'The words you met most recently',n:(now.length?now:recent).length,items:()=>(now.length?now:recent).map(it)},
+        {k:'lec',t:'One lecture',d:'Pick it below',pick:LESSONS.map(x=>({k:x.k,t:lname(x.k)+': '+x.t})),pickLabel:'Lecture',items:k=>lecWords(k).map(it)},
+        {k:'seen',t:'Words I have learned',n:met.length,items:()=>met.map(it)},
+        {k:'weak',t:'Weak words',d:'The ones you often miss',n:V.filter(isWeak).length,items:()=>V.filter(isWeak).map(it)},
+        {k:'all',t:'All words',n:core.length,items:()=>core.map(it)}]}});
+  document.head.insertAdjacentHTML('beforeend','<style>'+LSI.css+'</style>');return LSI}
 const A={
+  listen(d){const l=lsi();if(!l)return;l.choose(d.s||'today',d.k);if(view!=='listen')LSB=[view,vp];go('listen')},
   noop(){},
   tab(d){closeSheet();if(view==='study'&&ST||view==='qz'&&QZ){}go(d.v)},
   stop(){ST=null;QZ=null;TY=null;SB=null;WR=null;EX=null;go('home')},

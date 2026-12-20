@@ -80,7 +80,7 @@ async function boot(){
   else{const c=S.langs.find(l=>l.code===S.cur);if(!c){S.cur=window.PACKLIST[0].code;return boot()}
     PK={code:c.code,name:c.name,native:c.name,flag:'',hello:'',tts:c.tts,accents:'',articles:[],articleQuiz:[],topics:[],vocab:[],sentences:[],grammar:[],verbs:[],audio:[],own:1}}
   if(window.PREVIEW&&PK.audio.length)loadScript('packs/'+PK.code+'-audio.js').catch(()=>{});
-  buildWords();findVoice();view='home';vp={};render();window.scrollTo(0,0)}
+  buildWords();findVoice();LS.reset();view='home';vp={};render();window.scrollTo(0,0)}
 
 /* ---------- speech: recorded clip, then the device's voice, then an online voice ---------- */
 let voice=null;
@@ -96,7 +96,7 @@ function playUrl(u,fail){const id=seq,a=new Audio(u);curA=a;a.playbackRate=S.set
   a.onerror=()=>f();const p=a.play();if(p&&p.catch)p.catch(f)}
 function speakDevice(t){if(!voice)return false;try{const u=new SpeechSynthesisUtterance(t);u.lang=voice.lang;u.voice=voice;u.rate=S.set.rate*.95;speechSynthesis.speak(u);return true}catch(e){return false}}
 /* quiet: played by itself, so say nothing if this device has no voice */
-function speak(t,quiet){stopAudio();
+function speak(t,quiet){stopAudio();LS.pause();
   const online=()=>{if(!PK.tts)return quiet||toast('No voice is set for this language');
     playUrl('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl='+encodeURIComponent(PK.tts.split('-')[0])+'&q='+encodeURIComponent(t),()=>quiet||toast('No '+PK.name+' voice on this device. Add one in its speech settings.'))};
   const rest=()=>{if(!speakDevice(t))online()};
@@ -128,7 +128,7 @@ function streak(){let n=0,d=todayStr();const act=k=>{const l=P.log[k];return l&&
 function accuracy(){let ok=0,bad=0;Object.values(P.cards).forEach(c=>{ok+=c.ok;bad+=c.bad});return ok+bad?Math.round(100*ok/(ok+bad)):null}
 
 /* ---------- router and shared UI ---------- */
-let PRE=false,view='home',vp={},prev=['home',{}],ST=null,QZ=null,TY=null,SB=null;
+let LSB=['home',{}],PRE=false,view='home',vp={},prev=['home',{}],ST=null,QZ=null,TY=null,SB=null;
 const I=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const TABS=[['home','Today',I('<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/>')],['cards','Cards',I('<rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 7V5a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-4"/>')],
   ['topics','Topics',I('<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/>')],['grammar','Grammar',I('<path d="M5 4h14M5 9h9M5 14h14M5 19h6"/><path d="M15 19l2 2 4-5"/>')],['quiz','Quiz',I('<circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5"/>')],
@@ -139,13 +139,13 @@ function go(v,p){if(window.PREVIEW&&!PRE&&['grammar','verbs','verb','drill'].inc
   view=v;vp=p||{};clearTimeout(sugT);stopAudio();render();window.scrollTo(0,0)}
 function mount(h){$('#view').innerHTML=h}
 function render(){
-  const g_=QZ&&QZ.from||TY&&TY.from,cur={topic:'topics',study:'cards',lesson:'grammar',verbs:'grammar',verb:'grammar',drill:'grammar',qz:g_||'quiz',qres:g_||'quiz',type:g_||'quiz',build:'quiz',me:''}[view];const c=cur===undefined?view:cur;
+  const g_=QZ&&QZ.from||TY&&TY.from,cur={listen:'home',topic:'topics',study:'cards',lesson:'grammar',verbs:'grammar',verb:'grammar',drill:'grammar',qz:g_||'quiz',qres:g_||'quiz',type:g_||'quiz',build:'quiz',me:''}[view];const c=cur===undefined?view:cur;
   $('#tabs').innerHTML=`<button class="sbrand" data-act="langs" aria-label="Change language"><b>${esc(PK.native)}</b><span>Language Practice</span></button>`+
     TABS.filter(t=>t[0]!=='grammar'||PK.grammar.length).map(t=>`<button class="tab" data-act="tab" data-v="${t[0]}" ${t[0]===c?'aria-current="page"':''}>${t[2]}<span class="n">${t[1]}</span></button>`).join('');
   const me=$('#me'),show=['home','cards','topics','grammar','quiz','add','dict'].includes(view);me.hidden=!show;document.body.classList.toggle('hasme',show);
   me.textContent=(S.profile.name||PK.native).trim().charAt(0).toUpperCase()||'A';
-  document.body.classList.toggle('w',view==='home');
-  ({home:vHome,cards:vCards,topics:vTopics,topic:vTopic,quiz:vQuiz,add:vAdd,dict:vDict,study:vStudy,qz:vQz,qres:vQres,type:vType,build:vBuild,me:vMe,grammar:vGrammar,lesson:vLesson,verbs:vVerbs,verb:vVerb,drill:vDrill})[view]()}
+  document.body.classList.toggle('w',view==='home');LS.shown(view==='listen');
+  ({home:vHome,cards:vCards,topics:vTopics,topic:vTopic,quiz:vQuiz,add:vAdd,dict:vDict,study:vStudy,qz:vQz,qres:vQres,type:vType,build:vBuild,me:vMe,listen:()=>LS.render($('#view')),grammar:vGrammar,lesson:vLesson,verbs:vVerbs,verb:vVerb,drill:vDrill})[view]()}
 let toastT=null;
 function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;document.body.appendChild(d);clearTimeout(toastT);toastT=setTimeout(()=>d.remove(),2600)}
 let lastFocus=null;
@@ -175,7 +175,8 @@ function vHome(){
   <div class="hgrid"><div class="hc">
   <section class="card hero"><div><div class="muted small">${S.profile.name?esc(S.profile.name)+', today\'s':'Today\'s'} plan</div><div class="big num">${due} to review, ${nNew} new</div></div>
     ${due+nNew?`<p class="muted">${mins<1?'Less than a minute':'About '+fmtMin(mins)} of cards.</p>`:'<p class="muted">You are done with today\'s cards. Extra practice never hurts.</p>'}
-    <button class="btn primary block" data-act="today">${due+nNew?'Start today\'s session':'Practise words I have seen'}</button></section>
+    <button class="btn primary block" data-act="today">${due+nNew?'Start today\'s session':'Practise words I have seen'}</button>
+    <button class="btn block" data-act="listen">🎧 Listen to today's words</button></section>
   <div class="stats"><div class="stat"><b class="num">${k}<span class="muted small"> / ${V.length}</span></b><span>words you know</span></div>
     <div class="stat"><b class="num">${streak()}</b><span>day streak</span></div><div class="stat"><b class="num">${acc==null?'–':acc+'%'}</b><span>card accuracy</span></div></div>
   <div class="bar" role="img" aria-label="${k} of ${V.length} words known">${bars(V)}</div>
@@ -236,7 +237,7 @@ function vTopics(){if(!V.length)return mount(top_('Topics')+emptyCard());
 function vTopic(){const i=LISTS.findIndex(l=>l.k===vp.k);if(i<0)return go('topics');const l=LISTS[i],a=inList(l.k);
   mount(`<div class="top"><button class="btn sm" data-act="tab" data-v="topics">← Topics</button><div class="sp"></div><span class="small muted">${i+1} of ${LISTS.length}</span></div>
   <section class="card"><h1 style="font-size:22px">${esc(l.t)}</h1><p class="small muted" style="margin-top:4px">${plural(a.length,'word')}. Tap a word to hear it and say it aloud.</p></section>
-  <div class="row wrap"><button class="btn primary" data-act="topic-cards" data-k="${esc(l.k)}">Flash cards</button><button class="btn" data-act="topic-quiz" data-k="${esc(l.k)}">Quiz</button><button class="btn" data-act="addto" data-k="${esc(l.k)}">+ Add words</button></div>
+  <div class="row wrap"><button class="btn primary" data-act="topic-cards" data-k="${esc(l.k)}">Flash cards</button><button class="btn" data-act="topic-quiz" data-k="${esc(l.k)}">Quiz</button><button class="btn" data-act="listen" data-s="topic" data-k="${esc(l.k)}">🎧 Listen</button><button class="btn" data-act="addto" data-k="${esc(l.k)}">+ Add words</button></div>
   <div class="wgrid">${a.map(v=>`<button class="wc" data-act="say" data-t="${esc(v.h)}" aria-label="Play ${esc(v.h)}, ${esc(v.e)}">${v.em?`<span class="wem">${v.em}</span>`:''}<span class="wh" lang="${esc(PK.tts)}" dir="auto">${esc(v.h)}</span><span class="we">${esc(v.e)}${v.g?` (${v.g})`:''}</span>${v.pl?`<span class="tiny muted">${esc(v.pl)}</span>`:''}</button>`).join('')}</div>
   <div class="row wrap"><button class="btn sm" data-act="topic" data-k="${esc((LISTS[i-1]||l).k)}" ${i?'':'disabled'}>← Previous</button><div class="sp"></div><button class="btn sm" data-act="read" data-k="${esc(l.k)}" aria-pressed="${!!P.read[l.k]}">${P.read[l.k]?'✓ Read':'Mark as read'}</button><div class="sp"></div><button class="btn sm" data-act="topic" data-k="${esc((LISTS[i+1]||l).k)}" ${i<LISTS.length-1?'':'disabled'}>Next →</button></div>`)}
 
@@ -573,7 +574,7 @@ const A={
   quizseen(){startQuiz('mix',V.filter(v=>seen(v.id)).sort((a,b)=>P.cards[b.id].last-P.cards[a.id].last).slice(0,20))},
   scope(d){const k=d.k,i=P.scope.indexOf(k);if(!k)P.scope=[];else if(i>=0)P.scope.splice(i,1);else P.scope.push(k);save();keep(render)},
   dir(d){S.set.dir=d.d;save();keep(render)},len(d){S.set.len=+d.n;save();keep(render)},weakonly(){S.set.weak=!S.set.weak;save();keep(render)},learnedonly(){if(S.set.weak)S.set.weak=false,S.set.learned=true;else S.set.learned=!S.set.learned;save();keep(render)},
-  topic(d){go('topic',{k:d.k})},lesson(d){QZ=null;go('lesson',{k:d.k})},ex(d){startEx(d.k)},
+  topic(d){go('topic',{k:d.k})},listen(d){if(d.s)LS.choose(d.s,d.k);else LS.choose('today');LSB=[view,vp];go('listen')},lesson(d){QZ=null;go('lesson',{k:d.k})},ex(d){startEx(d.k)},
   'lesson-drill'(d){const g=PK.grammar.find(x=>x.k===d.k);startDrill({t:[g.v[0]],g:g.v[1],m:P.vd.m==='type'?'type':'pick'})},
   verb(d){const from=[view,vp];go('verb',{v:d.v,from})},'verb-back'(){const f=vp.from||['verbs',{}];go(f[0],f[1])},'verb-drill'(d){startDrill({t:Object.keys(coreVerb(d.v).f),g:[d.v],m:P.vd.m==='type'?'type':'pick'})},
   'vd-t'(d){const a=P.vd.t,i=a.indexOf(d.k);if(i<0)a.push(d.k);else if(a.length>1)a.splice(i,1);else toast('Keep at least one tense');save();keep(render)},
@@ -609,6 +610,21 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#layer').innerHT
     if(go_&&!onBtn){e.preventDefault();if(c.intro)introNext();else if(!ST.flip)A.flip()}else if(ST.flip&&(e.key==='ArrowLeft'||e.key==='1'))rate(false);else if(ST.flip&&(e.key==='ArrowRight'||e.key==='2'))rate(true);else if(e.key.toLowerCase()==='p'&&(ST.flip||c.intro||c.dir!=='recall'))speak(BYID[c.id].h)}
   else if(view==='qz'&&QZ&&QZ.qs[QZ.i]){const n=+e.key;if(QZ.ans===null&&n>=1&&n<=QZ.qs[QZ.i].opts.length)pickOpt(n-1);else if(go_&&QZ.ans!==null&&!onBtn){e.preventDefault();A.qnext()}}});
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!window.PREVIEW)navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* ---------- LISTEN: the player itself is in shared/listen.js ---------- */
+const getBytes=u=>fetch(u).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
+const packed=k=>{const d=window.AUDIODATA&&window.AUDIODATA[k];return Promise.resolve(d?Uint8Array.from(atob(d),c=>c.charCodeAt(0)).buffer:null)};
+const LS=window.makeListen({key:'lang',brand:'Ciao Nihao',icon:'icon-512.png',name:()=>PK.name,lang:()=>PK.tts||'',toast,
+  quiet:stopAudio,back:()=>go(LSB[0],LSB[1]),open:()=>{LSB=view==='listen'?LSB:[view,vp];go('listen')},
+  word:it=>{const k=fnv(it.say);return!AU.has(k)?Promise.resolve(null):window.PREVIEW?packed(k):getBytes('audio/'+PK.code+'/'+k+'.mp3')},
+  meaning:t=>{const k=fnv(t);return window.PREVIEW?packed('en/'+k):getBytes('audio/en/'+k+'.mp3')},
+  sets:()=>{const l=L(),due=dueNow(V),nw=unseen(V).slice(0,Math.max(0,target()-l.new)),now=due.concat(nw),it=v=>({w:v.h,e:v.e,say:v.h,sub:v.pl?'plural: '+v.pl:''});
+    const met=V.filter(v=>seen(v.id)),recent=met.slice().sort((a,b)=>P.cards[b.id].last-P.cards[a.id].last).slice(0,30);
+    return[{k:'today',t:"Today's words",d:now.length?`${due.length} to review, ${nw.length} new`:'The words you met most recently',n:(now.length?now:recent).length,items:()=>(now.length?now:recent).map(it)},
+      {k:'topic',t:'One topic',d:'Pick it below',pick:LISTS.map(x=>({k:x.k,t:x.t})),pickLabel:'Topic',items:k=>inList(k).map(it)},
+      {k:'seen',t:'Words I have learned',n:met.length,items:()=>met.map(it)},
+      {k:'weak',t:'Weak words',d:'The ones you often miss',n:V.filter(isWeak).length,items:()=>V.filter(isWeak).map(it)},
+      {k:'all',t:'All words',n:V.length,items:()=>V.map(it)}]}});
+document.head.insertAdjacentHTML('beforeend','<style>'+LS.css+'</style>');
 window.__fnv=fnv;window.__conj=(v)=>{const x=coreVerb(v);return x&&x.f};window.__look=async v=>{const x=await anyVerb(v);return x&&x.f};
 boot();
 })();
