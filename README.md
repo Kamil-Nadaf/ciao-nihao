@@ -10,7 +10,8 @@ Download the file for your device from the [**Releases**](../../releases/latest)
 
 | Device | File | Steps |
 |---|---|---|
-| Android | `.apk` | Open it, allow "install from this source", tap Install. |
+| Android | [`Ciao-Nihao.apk`](../../releases/download/android-app/Ciao-Nihao.apk) | Open it, allow "install from this source", tap Install. Chinese and Italian; it updates itself from the website ([details](Mobile_App/README.md)). |
+| Android, HSK only, fully offline | `.apk` | The older app, on the Releases page. |
 | Mac | `.dmg` (`arm64` = M1 to M4, `x64` = Intel) | Drag the app to Applications. First time: right-click, Open. |
 | Windows | `.exe` | Run it. If SmartScreen warns: More info, Run anyway. |
 | Linux | `.AppImage` or `.deb` | `chmod +x file.AppImage && ./file.AppImage`, or `sudo apt install ./file.deb`. |

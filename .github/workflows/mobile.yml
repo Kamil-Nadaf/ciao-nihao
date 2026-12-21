@@ -1,0 +1,40 @@
+name: Mobile app (Android APK)
+
+# Only needed when the app itself changes. New words, lessons and pages reach the phone through the website.
+on:
+  push:
+    branches: [main]
+    paths: ["Mobile_App/**", ".github/workflows/mobile.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Accept Android SDK licences (the runner already has the SDK)
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+      - name: Build
+        working-directory: Mobile_App/android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/Ciao-Nihao.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ciao-Nihao-android
+          path: Ciao-Nihao.apk
+      - name: Put it on the Releases page (same link every time)
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view android-app >/dev/null 2>&1 || gh release create android-app --latest=false --title "Ciao Nihao for Android" --notes "Install Ciao-Nihao.apk once. It opens the live website, so new words and lessons arrive by themselves."
+          gh release upload android-app Ciao-Nihao.apk --clobber

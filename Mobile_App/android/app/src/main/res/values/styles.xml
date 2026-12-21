@@ -1,0 +1,10 @@
+<resources>
+  <color name="bg">#E8F0EA</color>
+  <color name="ink">#1D2B2A</color>
+  <color name="teal">#0F6E7A</color>
+  <style name="T" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+    <item name="android:windowBackground">@color/bg</item>
+    <item name="android:statusBarColor">@color/bg</item>
+    <item name="android:windowLightStatusBar">true</item>
+  </style>
+</resources>

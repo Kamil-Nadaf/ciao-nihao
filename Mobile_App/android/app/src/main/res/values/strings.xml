@@ -1,0 +1,5 @@
+<resources>
+  <string name="dev">Developed by Kamil Nadaf. MIT License.</string>
+  <!-- The website this app shows. Change it here if the repository is renamed. -->
+  <string name="site">https://kamil-nadaf.github.io/ciao-nihao/</string>
+</resources>
